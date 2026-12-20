@@ -9,7 +9,7 @@ const { loadConfig, mergeSettings, resolveConnectTarget } = require('../lib/conf
 
 describe('loadConfig', () => {
   it('loads allowed keys and normalizes agent aliases', () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cctoolbox-config-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hostpair-config-'));
     const file = path.join(dir, 'case.json');
     fs.writeFileSync(file, JSON.stringify({
       role: 'host',
@@ -26,7 +26,7 @@ describe('loadConfig', () => {
   });
 
   it('rejects unknown keys', () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cctoolbox-config-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hostpair-config-'));
     const file = path.join(dir, 'case.json');
     fs.writeFileSync(file, JSON.stringify({ hostname: 'nope' }));
     assert.throws(() => loadConfig(file), /Unknown config keys/);

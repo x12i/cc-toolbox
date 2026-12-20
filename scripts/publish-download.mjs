@@ -8,6 +8,7 @@ import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import {
   DOWNLOAD_PUBLIC_URL,
   PRODUCT_PREFIX,
+  LEGACY_PREFIX,
   assertInstallerOrigin,
   assertNoLocalCaseText,
   assertNoSecretText,
@@ -25,7 +26,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 function packPackage() {
   const npm = process.env.npm_execpath;
   if (!npm) throw new Error('Run this command with npm run publish:download.');
-  const directory = mkdtempSync(join(tmpdir(), 'cctoolbox-publish-'));
+  const directory = mkdtempSync(join(tmpdir(), 'hostpair-publish-'));
   const output = execFileSync(process.execPath, [npm, 'pack', '--json', '--pack-destination', directory], {
     cwd: root,
     encoding: 'utf8',
@@ -89,6 +90,32 @@ async function main() {
       ...siteBodies
     ]);
 
+    const htmlPages = siteFiles.filter((name) => name.endsWith('.html'));
+    for (const name of htmlPages) {
+      const target = `${DOWNLOAD_PUBLIC_URL}/${PRODUCT_PREFIX}/${name}`;
+      const redirect = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url=${target}">
+  <link rel="canonical" href="${target}">
+  <title>HostPair</title>
+</head>
+<body>
+  <p>cc-toolbox is now HostPair. Continue at <a href="${target}">${target}</a>.</p>
+</body>
+</html>
+`;
+      bodies.set(`${LEGACY_PREFIX}/${name}`, { body: redirect, type: 'text/html; charset=utf-8', pointer: true });
+    }
+    bodies.set(`${LEGACY_PREFIX}/${version}/${packed.filename}`, { body: packed.bytes, type: 'application/gzip', pointer: false });
+    bodies.set(`${LEGACY_PREFIX}/${version}/manifest.json`, { body: `${JSON.stringify(manifest, null, 2)}\n`, type: 'application/json', pointer: false });
+    bodies.set(`${LEGACY_PREFIX}/${version}/SHA256SUMS`, { body: sums, type: 'text/plain; charset=utf-8', pointer: false });
+    bodies.set(`${LEGACY_PREFIX}/install`, { body: installer, type: 'text/x-shellscript; charset=utf-8', pointer: true });
+    bodies.set(`${LEGACY_PREFIX}/install.sh`, { body: installer, type: 'text/x-shellscript; charset=utf-8', pointer: true });
+    bodies.set(`${LEGACY_PREFIX}/install.ps1`, { body: installerPs1, type: 'text/plain; charset=utf-8', pointer: true });
+    bodies.set(`${LEGACY_PREFIX}/latest.json`, { body: latest, type: 'application/json', pointer: true });
+
     for (const [key, object] of bodies) {
       if (typeof object.body === 'string' || Buffer.isBuffer(object.body)) {
         const text = Buffer.isBuffer(object.body) ? object.body.toString('utf8') : object.body;
@@ -120,7 +147,7 @@ async function main() {
     }
 
     await assertPublicRelease(config.publicUrl, version);
-    console.log(`Published cc-toolbox ${version} to ${config.publicUrl}/${PRODUCT_PREFIX}/`);
+    console.log(`Published HostPair ${version} to ${config.publicUrl}/${PRODUCT_PREFIX}/`);
   } finally {
     await rm(packed.directory, { recursive: true, force: true });
   }

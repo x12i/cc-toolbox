@@ -1,10 +1,10 @@
 #!/bin/bash
-# Install @x12i/cc-toolbox from the public download.
+# Install @x12i/hostpair from the public download.
 # This script does not read publish credentials. It only downloads public files.
 set -euo pipefail
 
 ORIGIN=https://download.x12i.com
-PREFIX_PATH=cc-toolbox
+PREFIX_PATH=hostpair
 
 say() { printf '%s\n' "$1"; }
 die() { printf '%s\n' "$1" >&2; exit 1; }
@@ -17,7 +17,7 @@ need curl
 need npm
 need node
 
-version="${CCTOOLBOX_VERSION:-}"
+version="${HOSTPAIR_VERSION:-${CCTOOLBOX_VERSION:-}}"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --version)
@@ -57,11 +57,11 @@ fi
 npm install -g "${work}/${file}"
 hash -r 2>/dev/null || true
 
-installed=$(cctoolbox --version | awk 'NR==1 { print; exit }')
+installed=$(hostpair --version | awk 'NR==1 { print; exit }')
 installed=$(printf '%s' "$installed" | tr -d '[:space:]')
-[[ "$installed" == "$version" ]] || die "Installed cctoolbox ${installed}, expected ${version}."
+[[ "$installed" == "$version" ]] || die "Installed hostpair ${installed}, expected ${version}."
 
-say "cctoolbox ${version} installed"
-say "Host:   cctoolbox host install --agent chatgpt|claude --projects-dir <projects-dir>"
-say "Client: cctoolbox client install"
+say "hostpair ${version} installed"
+say "Host:   hostpair host install --agent chatgpt|claude --projects-dir <projects-dir>"
+say "Client: hostpair client install"
 say "Guides: ${ORIGIN}/${PREFIX_PATH}/index.html"

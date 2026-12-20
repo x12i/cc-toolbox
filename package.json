@@ -1,9 +1,10 @@
 {
-  "name": "@x12i/cc-toolbox",
-  "version": "1.2.1",
-  "description": "Install an SSH host or client, then connect for a named coding-agent use case.",
+  "name": "@x12i/hostpair",
+  "version": "2.0.0",
+  "description": "Pair an SSH host with clients so they can use the coding agent signed in on the host.",
   "bin": {
-    "cctoolbox": "bin/toolbox.js"
+    "hostpair": "bin/hostpair.js",
+    "cctoolbox": "bin/hostpair.js"
   },
   "main": "lib/index.js",
   "files": [
@@ -20,13 +21,14 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/x12i/cc-toolbox.git"
+    "url": "git+https://github.com/x12i/hostpair.git"
   },
-  "homepage": "https://download.x12i.com/cc-toolbox/index.html",
+  "homepage": "https://download.x12i.com/hostpair/index.html",
   "bugs": {
-    "url": "https://github.com/x12i/cc-toolbox/issues"
+    "url": "https://github.com/x12i/hostpair/issues"
   },
   "keywords": [
+    "hostpair",
     "claude",
     "claude-code",
     "codex",

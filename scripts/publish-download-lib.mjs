@@ -3,7 +3,8 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const DOWNLOAD_PUBLIC_URL = 'https://download.x12i.com';
-export const PRODUCT_PREFIX = 'cc-toolbox';
+export const PRODUCT_PREFIX = 'hostpair';
+export const LEGACY_PREFIX = 'cc-toolbox';
 
 export const REQUIRED_PUBLISH_ENV = [
   'CLOUDFLARE_ACCOUNT_ID',
@@ -169,7 +170,7 @@ export function assertPublishablePack(files) {
 }
 
 export function buildManifest({ version, tarball, digest }) {
-  if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Invalid cc-toolbox version.');
+  if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Invalid HostPair version.');
   return {
     version,
     tarball,
@@ -186,4 +187,6 @@ export async function assertPublicRelease(origin, version, fetchImpl = fetch) {
     const res = await fetchImpl(`${origin}/${PRODUCT_PREFIX}/${page}`, { signal: AbortSignal.timeout(30_000) });
     if (!res.ok) throw new Error(`Public ${page} is not readable (${res.status}).`);
   }
+  const legacyInstaller = await fetchImpl(`${origin}/${LEGACY_PREFIX}/install.ps1`, { signal: AbortSignal.timeout(30_000) });
+  if (!legacyInstaller.ok) throw new Error(`Legacy install.ps1 is not readable (${legacyInstaller.status}).`);
 }

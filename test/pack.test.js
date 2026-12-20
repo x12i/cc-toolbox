@@ -22,7 +22,9 @@ describe('npm pack', () => {
     const files = packed.files.map((item) => item.path.replaceAll('\\', '/'));
     assert.equal(files.some((file) => file === '.env' || file === '.npmrc' || file.startsWith('local/')), false);
     assert.equal(files.includes('README.md'), true);
+    assert.equal(files.includes('bin/hostpair.js'), true);
     assert.equal(files.includes('bin/toolbox.js'), true);
+    assert.equal(files.includes('lib/brand.js'), true);
     assert.equal(files.some((file) => file.startsWith('lib/')), true);
   });
 });

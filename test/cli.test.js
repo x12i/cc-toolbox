@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { spawnSync } = require('child_process');
 const path = require('path');
 
-const bin = path.join(__dirname, '..', 'bin', 'toolbox.js');
+const bin = path.join(__dirname, '..', 'bin', 'hostpair.js');
 
 function runCli(args) {
   return spawnSync(process.execPath, [bin, ...args], { encoding: 'utf8' });
@@ -15,9 +15,10 @@ describe('cli', () => {
   it('prints help with host commands, use cases, and no machine defaults', () => {
     const res = runCli(['--help']);
     assert.equal(res.status, 0);
-    assert.match(res.stdout, /cctoolbox host install --agent chatgpt\|claude/);
+    assert.match(res.stdout, /HostPair/);
+    assert.match(res.stdout, /hostpair host install --agent chatgpt\|claude/);
     assert.match(res.stdout, /Purpose of connect/);
-    assert.match(res.stdout, /cctoolbox agents/);
+    assert.match(res.stdout, /hostpair agents/);
     assert.match(res.stdout, /Use ChatGPT on the host/);
     assert.match(res.stdout, /Use Claude Code on the host/);
     assert.doesNotMatch(res.stdout, /C:\\\\projects/);

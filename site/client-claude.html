@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>cc-toolbox Claude client</title>
+  <title>HostPair Claude client</title>
   <meta name="description" content="Client-only steps for connecting to a Claude Code SSH host.">
-  <link rel="canonical" href="https://download.x12i.com/cc-toolbox/client-claude.html">
+  <link rel="canonical" href="https://download.x12i.com/hostpair/client-claude.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 <body>
   <header class="top">
     <div class="wrap top-in">
-      <a class="brand" href="index.html">cc-toolbox</a>
+      <a class="brand" href="index.html">HostPair</a>
       <nav class="nav" aria-label="Role">
         <a href="host.html">Host</a>
         <a href="client.html" aria-current="page">Client</a>
@@ -42,24 +42,24 @@
     </section>
 
     <section>
-      <h2>1. Install cc-toolbox</h2>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>irm https://download.x12i.com/cc-toolbox/install.ps1 | iex</pre></div>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>curl -fsSL https://download.x12i.com/cc-toolbox/install | bash</pre></div>
+      <h2>1. Install HostPair</h2>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>irm https://download.x12i.com/hostpair/install.ps1 | iex</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>curl -fsSL https://download.x12i.com/hostpair/install | bash</pre></div>
     </section>
 
     <section>
       <h2>2. Install the client role</h2>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox client install</pre></div>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox client validate</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair client install</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair client validate</pre></div>
     </section>
 
     <section>
       <h2>3. Connect</h2>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox connect user@host --agent claude --path &lt;remote-path&gt;</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair connect user@host --agent claude --path &lt;remote-path&gt;</pre></div>
       <p>Or load the client case file you were given:</p>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox connect --config &lt;client-case.json&gt;</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair connect --config &lt;client-case.json&gt;</pre></div>
       <p>Open the remote folder in Cursor:</p>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox connect user@host --agent claude --open-cursor --path &lt;remote-path&gt;</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair connect user@host --agent claude --open-cursor --path &lt;remote-path&gt;</pre></div>
     </section>
 
     <section>
