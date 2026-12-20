@@ -38,8 +38,19 @@
     <section>
       <div class="purpose">
         <strong>Connect purpose</strong>
-        Use the host ChatGPT session. After SSH, change into the remote project and run <code>codex</code>.
+        Use the host ChatGPT session. Connect and run <code>codex</code>, or open the remote folder in VS Code and run <code>codex</code> there.
       </div>
+      <p>
+        <button type="button" class="btn btn-ghost" data-handoff
+          data-handoff-kind="client-connect"
+          data-handoff-id="client-chatgpt"
+          data-handoff-label="ChatGPT client connection"
+          data-handoff-role="client"
+          data-handoff-usecase="chatgpt"
+          data-handoff-related-role="config"
+          data-handoff-related-kind="share"
+          data-handoff-related-id="client-config">Delegate ChatGPT client connection to an agent</button>
+      </p>
     </section>
 
     <section>
@@ -62,25 +73,16 @@
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair connect --config hostpair-client.json --path &lt;remote-path&gt;</pre></div>
       <p>Manual fallback:</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair connect user@host --agent chatgpt --path &lt;remote-path&gt;</pre></div>
-      <p>Open the remote folder in Cursor:</p>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair connect --config hostpair-client.json --open-cursor</pre></div>
+      <p>Open the remote folder in VS Code:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair connect --config hostpair-client.json --open-code</pre></div>
     </section>
 
     <section>
       <h2>4. Work on the host</h2>
-      <p>Connect starts in the chosen remote project path when the client file includes the host OS. Then run <code>codex</code>. If you used the manual fallback:</p>
+      <p>Connect starts in the chosen remote project path when the client file includes the host OS. Then run <code>codex</code>. If you opened VS Code, run <code>codex</code> in that remote window. If you used the manual fallback:</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cd &lt;remote-path&gt;
 codex</pre></div>
-      <p class="note">The host already holds the ChatGPT session.</p>
-    </section>
-    <section>
-      <p>
-        <button type="button" class="btn btn-ghost" data-handoff
-          data-handoff-id="client-chatgpt"
-          data-handoff-label="ChatGPT client guide"
-          data-handoff-role="client"
-          data-handoff-usecase="chatgpt">Ask an agent about this page</button>
-      </p>
+      <p class="note">The host already holds the ChatGPT session. Use Codex or VS Code on this workstation. Do not sign in to ChatGPT here.</p>
     </section>
   </main>
 

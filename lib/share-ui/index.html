@@ -25,14 +25,6 @@
         <strong>Host purpose</strong>
         Tell the client which folders on this host they can work in. The client file carries the SSH user, connect host, agent, and remote project paths.
       </div>
-      <p>
-        <button type="button" class="btn btn-ghost" data-handoff
-          data-handoff-kind="share"
-          data-handoff-id="client-config"
-          data-handoff-label="HostPair client config"
-          data-handoff-role="host"
-          data-handoff-usecase="share">Ask an agent about this page</button>
-      </p>
     </section>
 
     <section>
@@ -63,7 +55,15 @@
 
     <section>
       <h2>3. Write the client file</h2>
-      <p><button type="button" class="btn btn-accent" id="write-share">Write client file</button></p>
+      <p>
+        <button type="button" class="btn btn-accent" id="write-share">Write client file</button>
+        <button type="button" class="btn btn-ghost" data-handoff
+          data-handoff-kind="share"
+          data-handoff-id="client-config"
+          data-handoff-label="client config"
+          data-handoff-role="host"
+          data-handoff-usecase="share">Delegate this client config to an agent</button>
+      </p>
       <p class="note" id="share-status"></p>
       <div id="share-result" hidden>
         <div class="code"><button class="copy" data-copy type="button">Copy</button><pre id="client-json"></pre></div>

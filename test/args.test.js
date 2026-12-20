@@ -56,6 +56,11 @@ describe('parseArgs', () => {
   it('rejects a missing flag value', () => {
     assert.throws(() => parseArgs(['host', 'install', '--agent']), /Missing value for --agent/);
   });
+
+  it('reads remote editor flags', () => {
+    assert.equal(parseArgs(['connect', 'user@host', '--open-cursor']).openCursor, true);
+    assert.equal(parseArgs(['connect', 'user@host', '--open-code']).openCode, true);
+  });
 });
 
 describe('normalizeAgent', () => {

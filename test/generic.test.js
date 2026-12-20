@@ -61,4 +61,22 @@ describe('generic published files', () => {
       assert.doesNotMatch(text, /codex login/);
     }
   });
+
+  it('keeps ChatGPT and Claude client guides on Codex, Claude Code, or VS Code', () => {
+    const chatgpt = fs.readFileSync(path.join(root, 'site', 'client-chatgpt.html'), 'utf8');
+    const claude = fs.readFileSync(path.join(root, 'site', 'client-claude.html'), 'utf8');
+    const ssh = fs.readFileSync(path.join(root, 'site', 'client-ssh.html'), 'utf8');
+    assert.match(chatgpt, /codex/);
+    assert.match(chatgpt, /--open-code/);
+    assert.match(chatgpt, /VS Code/);
+    assert.doesNotMatch(chatgpt, /Cursor/);
+    assert.doesNotMatch(chatgpt, /--open-cursor/);
+    assert.match(claude, /claude/);
+    assert.match(claude, /--open-code/);
+    assert.match(claude, /VS Code/);
+    assert.doesNotMatch(claude, /Cursor/);
+    assert.doesNotMatch(claude, /--open-cursor/);
+    assert.match(ssh, /--open-cursor/);
+    assert.match(ssh, /Cursor/);
+  });
 });

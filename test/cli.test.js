@@ -23,6 +23,7 @@ describe('cli', () => {
     assert.match(res.stdout, /Purpose of connect/);
     assert.match(res.stdout, /hostpair agents/);
     assert.match(res.stdout, /Work on projects that stay on the host over SSH or Cursor/);
+    assert.match(res.stdout, /--open-code/);
     assert.match(res.stdout, /Use ChatGPT on the host/);
     assert.match(res.stdout, /Use Claude Code on the host/);
     assert.doesNotMatch(res.stdout, /C:\\\\projects/);
@@ -88,5 +89,18 @@ describe('cli', () => {
     const res = runCli(['connect']);
     assert.notEqual(res.status, 0);
     assert.match(`${res.stdout}\n${res.stderr}`, /Purpose: connect to work on projects that stay on the host/);
+  });
+
+  it('rejects opening Cursor and VS Code together', () => {
+    const res = runCli(['connect', 'user@host', '--open-cursor', '--open-code']);
+    assert.notEqual(res.status, 0);
+    assert.match(`${res.stdout}\n${res.stderr}`, /either --open-cursor or --open-code/);
+  });
+
+  it('lists VS Code as a remote editor', () => {
+    const res = runCli(['agents']);
+    assert.equal(res.status, 0);
+    assert.match(res.stdout, /--open-cursor/);
+    assert.match(res.stdout, /--open-code/);
   });
 });

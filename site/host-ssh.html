@@ -40,6 +40,17 @@
         <strong>Host purpose</strong>
         Hold the projects on this machine so clients can connect over SSH or Cursor and work here.
       </div>
+      <p>
+        <button type="button" class="btn btn-ghost" data-handoff
+          data-handoff-kind="host-setup"
+          data-handoff-id="host-ssh"
+          data-handoff-label="SSH host setup"
+          data-handoff-role="host"
+          data-handoff-usecase="ssh"
+          data-handoff-related-role="client-guide"
+          data-handoff-related-kind="client-connect"
+          data-handoff-related-id="client-ssh">Delegate SSH host setup to an agent</button>
+      </p>
     </section>
 
     <section>
@@ -80,15 +91,6 @@
         <li>Client guide: <code>https://download.x12i.com/hostpair/client-ssh.html</code></li>
       </ul>
       <p class="note">If this host should also run ChatGPT or Claude, use that host guide instead. For another CLI, see <a href="another-agent.html">Use another agent</a>.</p>
-    </section>
-    <section>
-      <p>
-        <button type="button" class="btn btn-ghost" data-handoff
-          data-handoff-id="host-ssh"
-          data-handoff-label="SSH host guide"
-          data-handoff-role="host"
-          data-handoff-usecase="ssh">Ask an agent about this page</button>
-      </p>
     </section>
   </main>
 

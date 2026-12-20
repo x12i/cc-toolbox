@@ -48,5 +48,10 @@ describe('use cases', () => {
       remotePath: '<remote-path>'
     });
     assert.match(custom.next, /gemini/);
+
+    const vscode = describeConnect({ agent: 'chatgpt', openCode: true, remotePath: '<remote-path>' });
+    assert.match(vscode.title, /VS Code/);
+    assert.match(vscode.next, /codex/);
+    assert.doesNotMatch(vscode.title, /Cursor/);
   });
 });

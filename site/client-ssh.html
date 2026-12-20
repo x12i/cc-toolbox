@@ -40,6 +40,17 @@
         <strong>Connect purpose</strong>
         Reach the host so you can work on projects that stay there. After SSH, change into the remote project.
       </div>
+      <p>
+        <button type="button" class="btn btn-ghost" data-handoff
+          data-handoff-kind="client-connect"
+          data-handoff-id="client-ssh"
+          data-handoff-label="SSH client connection"
+          data-handoff-role="client"
+          data-handoff-usecase="ssh"
+          data-handoff-related-role="config"
+          data-handoff-related-kind="share"
+          data-handoff-related-id="client-config">Delegate SSH client connection to an agent</button>
+      </p>
     </section>
 
     <section>
@@ -71,15 +82,6 @@
       <p>Connect starts in the chosen remote project path when the client file includes the host OS. If you used the manual fallback, change into that folder:</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cd &lt;remote-path&gt;</pre></div>
       <p class="note">If the host is a ChatGPT or Claude machine, use that client guide and run the host agent after login.</p>
-    </section>
-    <section>
-      <p>
-        <button type="button" class="btn btn-ghost" data-handoff
-          data-handoff-id="client-ssh"
-          data-handoff-label="SSH client guide"
-          data-handoff-role="client"
-          data-handoff-usecase="ssh">Ask an agent about this page</button>
-      </p>
     </section>
   </main>
 

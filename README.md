@@ -14,6 +14,7 @@ Use cases:
 - `--agent chatgpt` — ChatGPT via Codex CLI
 - `--agent claude` — Claude Code
 - `--open-cursor` — edit a host project in Cursor over SSH
+- `--open-code` — edit a host project in VS Code over SSH
 
 Another CLI can live on the same host. Install it there, or name it in a local case file. See [Use another agent](https://download.x12i.com/hostpair/another-agent.html).
 
@@ -132,7 +133,7 @@ hostpair connect --config hostpair-client.json
 hostpair connect user@host --agent chatgpt --path <remote-path>
 ```
 
-After a manual connect: `cd <remote-path>` then `codex`.
+After a manual connect: `cd <remote-path>` then `codex`. To open the remote folder in VS Code: `hostpair connect --config hostpair-client.json --open-code`, then run `codex` in that remote window.
 
 Claude host: [client-claude.html](https://download.x12i.com/hostpair/client-claude.html)
 
@@ -141,14 +142,20 @@ hostpair connect --config hostpair-client.json
 hostpair connect user@host --agent claude --path <remote-path>
 ```
 
-After a manual connect: `cd <remote-path>` then `claude`.
+After a manual connect: `cd <remote-path>` then `claude`. To open the remote folder in VS Code: `hostpair connect --config hostpair-client.json --open-code`, then run `claude` in that remote window.
 
 The connect command prints the purpose before it opens SSH.
 
-Cursor remote mode:
+Cursor remote mode, for a generic SSH host:
 
 ```bash
 hostpair connect user@host --open-cursor --path <remote-path>
+```
+
+VS Code remote mode, for a ChatGPT or Claude host:
+
+```bash
+hostpair connect --config hostpair-client.json --open-code
 ```
 
 A client config file can supply `sshUser`, `connectHost`, `agent`, `remotePath`, `remotePaths`, and `hostOs`:
@@ -232,11 +239,12 @@ Keep real case files outside this package.
 | `hostpair connect user@host` | SSH into a host to work on host projects |
 | `hostpair connect user@host --agent <id>` | SSH into a host for that agent use case |
 | `hostpair connect user@host --open-cursor` | Open Cursor in remote-SSH mode |
+| `hostpair connect user@host --open-code` | Open VS Code in remote-SSH mode |
 | `hostpair doctor` | Run host + client checks on this machine |
 | `hostpair --help` | Show usage |
 | `hostpair --version` | Show version |
 
-**Flags:** `--agent ssh\|chatgpt\|claude`, `--config <file>`, `--projects-dir <path>`, `--os ubuntu\|windows\|mac`, `--dry-run`, `--yes`, `--path <remote-path>`, `--connect-host <host>`, `--out <file>`, `--ui`, `--open-cursor`
+**Flags:** `--agent ssh\|chatgpt\|claude`, `--config <file>`, `--projects-dir <path>`, `--os ubuntu\|windows\|mac`, `--dry-run`, `--yes`, `--path <remote-path>`, `--connect-host <host>`, `--out <file>`, `--ui`, `--open-cursor`, `--open-code`
 
 Repeat `--path` on `host share` to offer several remote project paths.
 

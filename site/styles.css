@@ -130,7 +130,7 @@ ol.steps li, ul.plain li { margin: 8px 0; }
 .purpose strong { display: block; margin-bottom: 6px; }
 footer { padding: 40px 0 56px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 36px; }
 .handoff-backdrop {
-  position: fixed; inset: 0; z-index: 8;
+  position: fixed; inset: 0; z-index: 8; border: 0; padding: 0;
   background: color-mix(in srgb, var(--ink) 45%, transparent);
 }
 .handoff-dialog {
@@ -143,7 +143,9 @@ footer { padding: 40px 0 56px; color: var(--muted); border-top: 1px solid var(--
   border-radius: 18px;
   padding: 20px;
 }
-.handoff-dialog textarea, .handoff-dialog pre {
+.handoff-badge { color: var(--muted); margin: 0 0 12px; }
+.handoff-context { margin: 0 0 16px; }
+.handoff-dialog textarea, .handoff-dialog pre, .handoff-plan pre {
   width: 100%;
   margin-top: 12px;
   padding: 12px;
@@ -153,13 +155,25 @@ footer { padding: 40px 0 56px; color: var(--muted); border-top: 1px solid var(--
   color: var(--ink);
   font: inherit;
 }
-.handoff-dialog pre {
+.handoff-dialog pre, .handoff-plan pre {
   background: var(--code-bg);
   color: var(--code-ink);
   font: 500 13px/1.5 var(--font-mono);
   white-space: pre-wrap;
 }
 .handoff-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.handoff-plan-badge {
+  position: fixed; right: 18px; bottom: 18px; z-index: 7;
+  border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer;
+  background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600;
+}
+.handoff-plan {
+  position: fixed; z-index: 9; top: 0; right: 0; bottom: 0; width: min(420px, 100%);
+  overflow: auto; background: var(--surface); color: var(--ink);
+  border-left: 1px solid var(--line); padding: 20px;
+}
+.handoff-plan-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.handoff-plan-item { border-top: 1px solid var(--line); padding: 12px 0; }
 button.btn { border: 0; cursor: pointer; font: inherit; }
 @media (max-width: 720px) {
   .top-in { flex-wrap: wrap; padding: 10px 0; }
