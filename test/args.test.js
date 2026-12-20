@@ -43,5 +43,6 @@ describe('normalizeAgent', () => {
     assert.equal(normalizeAgent('codex'), 'chatgpt');
     assert.equal(normalizeAgent('claude-code'), 'claude');
     assert.equal(normalizeAgent('chatgpt'), 'chatgpt');
+    assert.equal(normalizeAgent('ssh'), 'ssh');
   });
 });

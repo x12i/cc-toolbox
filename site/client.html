@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HostPair client setup</title>
-  <meta name="description" content="Client-only setup. Connect to a ChatGPT host or a Claude host.">
+  <meta name="description" content="Client-only setup. Connect to an SSH host, a ChatGPT host, or a Claude host.">
   <link rel="canonical" href="https://download.x12i.com/hostpair/client.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +24,7 @@
 
   <main class="wrap">
     <nav class="subnav" aria-label="Client use case">
+      <a href="client-ssh.html">SSH</a>
       <a href="client-chatgpt.html">ChatGPT</a>
       <a href="client-claude.html">Claude</a>
     </nav>
@@ -31,19 +32,23 @@
     <section class="hero">
       <div class="eyebrow">Client guide</div>
       <h1>Connect this workstation to a host.</h1>
-      <p class="lede">Run these steps on the machine you sit at. Choose the agent that is already signed in on the host. Host setup is a separate guide.</p>
+      <p class="lede">Run these steps on the machine you sit at. Choose the SSH host, or the ChatGPT or Claude host you are joining. Host setup is a separate guide.</p>
     </section>
 
     <section>
       <div class="purpose">
         <strong>Connect purpose</strong>
-        Reach the host so you can work on host projects with the agent signed in there.
+        Reach the host so you can work on projects that stay there.
       </div>
     </section>
 
     <section>
       <h2>Choose the host you are joining</h2>
       <div class="role-pick">
+        <a class="card card-link" href="client-ssh.html">
+          <h3>SSH host</h3>
+          <p>Connect over SSH or Cursor, then work in the remote project.</p>
+        </a>
         <a class="card card-link" href="client-chatgpt.html">
           <h3>ChatGPT host</h3>
           <p>Connect with <code>--agent chatgpt</code>, then run <code>codex</code> on the host.</p>
@@ -57,7 +62,7 @@
   </main>
 
   <footer>
-    <div class="wrap"><a href="index.html">Choose a role</a></div>
+    <div class="wrap"><a href="index.html">Choose a role</a> · <a href="another-agent.html">Use another agent</a></div>
   </footer>
   <script src="app.js"></script>
 </body>

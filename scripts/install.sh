@@ -62,6 +62,6 @@ installed=$(printf '%s' "$installed" | tr -d '[:space:]')
 [[ "$installed" == "$version" ]] || die "Installed hostpair ${installed}, expected ${version}."
 
 say "hostpair ${version} installed"
-say "Host:   hostpair host install --agent chatgpt|claude --projects-dir <projects-dir>"
+say "Host:   hostpair host install [--agent ssh|chatgpt|claude] --projects-dir <projects-dir>"
 say "Client: hostpair client install"
 say "Guides: ${ORIGIN}/${PREFIX_PATH}/index.html"

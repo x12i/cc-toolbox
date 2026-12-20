@@ -3,7 +3,7 @@
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const { describeConnect } = require('../lib/usecases');
-const { normalizeAgent, listAgents } = require('../lib/agents');
+const { normalizeAgent, listAgents, listUseCases } = require('../lib/agents');
 
 describe('use cases', () => {
   it('keeps ChatGPT and Claude as named connect purposes', () => {
@@ -17,10 +17,17 @@ describe('use cases', () => {
     }
   });
 
+  it('lists ssh before the named agents', () => {
+    const ids = listUseCases().map((agent) => agent.id);
+    assert.deepEqual(ids, ['ssh', 'chatgpt', 'claude']);
+  });
+
   it('accepts agent aliases', () => {
     assert.equal(normalizeAgent('gpt'), 'chatgpt');
     assert.equal(normalizeAgent('codex'), 'chatgpt');
     assert.equal(normalizeAgent('claude-code'), 'claude');
+    assert.equal(normalizeAgent('ssh'), 'ssh');
+    assert.equal(normalizeAgent('generic'), 'ssh');
   });
 
   it('describes why a client connects', () => {
@@ -33,6 +40,13 @@ describe('use cases', () => {
     assert.match(claude.next, /claude/);
 
     const unnamed = describeConnect({});
-    assert.match(unnamed.detail, /--agent chatgpt\|claude/);
+    assert.match(unnamed.title, /SSH to the host|work on host projects/);
+    assert.doesNotMatch(unnamed.detail, /chatgpt\|claude/);
+
+    const custom = describeConnect({
+      agent: { id: 'gemini', label: 'Gemini CLI', command: 'gemini' },
+      remotePath: '<remote-path>'
+    });
+    assert.match(custom.next, /gemini/);
   });
 });

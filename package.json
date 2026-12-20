@@ -1,7 +1,7 @@
 {
   "name": "@x12i/hostpair",
-  "version": "2.0.0",
-  "description": "Pair an SSH host with clients so they can use the coding agent signed in on the host.",
+  "version": "2.1.0",
+  "description": "Pair an SSH host with clients so they can work on projects that stay on the host.",
   "bin": {
     "hostpair": "bin/hostpair.js",
     "cctoolbox": "bin/hostpair.js"

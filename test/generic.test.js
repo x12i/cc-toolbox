@@ -39,15 +39,23 @@ describe('generic published files', () => {
   });
 
   it('keeps host guides free of client setup commands', () => {
-    for (const name of ['host.html', 'host-chatgpt.html', 'host-claude.html']) {
+    for (const name of ['host.html', 'host-ssh.html', 'host-chatgpt.html', 'host-claude.html']) {
       const text = fs.readFileSync(path.join(root, 'site', name), 'utf8');
       assert.doesNotMatch(text, /hostpair client install/);
       assert.doesNotMatch(text, /hostpair connect/);
     }
   });
 
+  it('does not tell installers that a named agent is required', () => {
+    for (const name of ['install.sh', 'install.ps1']) {
+      const text = fs.readFileSync(path.join(root, 'scripts', name), 'utf8');
+      assert.doesNotMatch(text, /--agent chatgpt\|claude --projects-dir/);
+      assert.match(text, /\[--agent ssh\|chatgpt\|claude\]/);
+    }
+  });
+
   it('keeps client guides free of host setup commands', () => {
-    for (const name of ['client.html', 'client-chatgpt.html', 'client-claude.html']) {
+    for (const name of ['client.html', 'client-ssh.html', 'client-chatgpt.html', 'client-claude.html']) {
       const text = fs.readFileSync(path.join(root, 'site', name), 'utf8');
       assert.doesNotMatch(text, /hostpair host install/);
       assert.doesNotMatch(text, /codex login/);

@@ -45,6 +45,6 @@ try {
 $installed = (& hostpair --version | Select-Object -First 1)
 if ("$installed".Trim() -ne $version) { Die "Installed hostpair $installed, expected $version." }
 Write-Output "hostpair $version installed"
-Write-Output 'Host:   hostpair host install --agent chatgpt|claude --projects-dir <projects-dir>'
+Write-Output 'Host:   hostpair host install [--agent ssh|chatgpt|claude] --projects-dir <projects-dir>'
 Write-Output 'Client: hostpair client install'
 Write-Output "Guides: $Origin/hostpair/index.html"

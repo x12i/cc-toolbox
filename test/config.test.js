@@ -32,6 +32,42 @@ describe('loadConfig', () => {
     assert.throws(() => loadConfig(file), /Unknown config keys/);
     fs.rmSync(dir, { recursive: true, force: true });
   });
+
+  it('accepts ssh as the generic host agent', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hostpair-config-'));
+    const file = path.join(dir, 'case.json');
+    fs.writeFileSync(file, JSON.stringify({ role: 'host', agent: 'ssh' }));
+    const config = loadConfig(file);
+    assert.equal(config.agent, 'ssh');
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('loads a custom agent object', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hostpair-config-'));
+    const file = path.join(dir, 'case.json');
+    fs.writeFileSync(file, JSON.stringify({
+      role: 'host',
+      agent: {
+        id: 'gemini',
+        label: 'Gemini CLI',
+        command: 'gemini',
+        npmPackage: '@example/gemini-cli'
+      }
+    }));
+    const config = loadConfig(file);
+    assert.equal(config.agent.id, 'gemini');
+    assert.equal(config.agent.command, 'gemini');
+    assert.equal(config.agent.npmPackage, '@example/gemini-cli');
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('rejects unknown string agent ids', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hostpair-config-'));
+    const file = path.join(dir, 'case.json');
+    fs.writeFileSync(file, JSON.stringify({ role: 'host', agent: 'gemini' }));
+    assert.throws(() => loadConfig(file), /custom agent object/);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
 });
 
 describe('mergeSettings', () => {
@@ -47,6 +83,15 @@ describe('mergeSettings', () => {
   it('normalizes gpt to the chatgpt use case', () => {
     const merged = mergeSettings({}, { agent: 'gpt' });
     assert.equal(merged.agent, 'chatgpt');
+  });
+
+  it('accepts --agent ssh', () => {
+    const merged = mergeSettings({}, { agent: 'ssh' });
+    assert.equal(merged.agent, 'ssh');
+  });
+
+  it('rejects an unknown --agent value', () => {
+    assert.throws(() => mergeSettings({}, { agent: 'gemini' }), /Name a custom agent in --config/);
   });
 });
 

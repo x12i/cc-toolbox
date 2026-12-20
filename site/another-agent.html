@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HostPair use another agent</title>
+  <meta name="description" content="Use a generic SSH host, install another CLI on the host, or name that CLI in a local case file.">
+  <link rel="canonical" href="https://download.x12i.com/hostpair/another-agent.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="index.html">HostPair</a>
+      <nav class="nav" aria-label="Role">
+        <a href="host.html">Host</a>
+        <a href="client.html">Client</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Any CLI</div>
+      <h1>Use another agent.</h1>
+      <p class="lede">ChatGPT and Claude are named presets. Any other coding CLI can live on the same SSH host. Keep host setup and client setup on separate guides.</p>
+    </section>
+
+    <section>
+      <h2>Start with the SSH host</h2>
+      <p>If the host only needs to hold projects, follow the SSH guides. No named agent is required.</p>
+      <ul class="plain">
+        <li>Host: <a href="host-ssh.html">host-ssh.html</a></li>
+        <li>Client: <a href="client-ssh.html">client-ssh.html</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Install the other CLI on the host</h2>
+      <ol class="steps">
+        <li>Set up the SSH host.</li>
+        <li>Install the other CLI on the host and sign in there.</li>
+        <li>Give clients the SSH user, host, remote path, and the command to run after login.</li>
+      </ol>
+      <p class="note">Clients still SSH in and run that command on the host. They do not sign in on the client workstation.</p>
+    </section>
+
+    <section>
+      <h2>Name the CLI in a local case file</h2>
+      <p>A local host case file can describe the agent. Keep real case files outside this package.</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>{
+  "role": "host",
+  "agent": {
+    "id": "gemini",
+    "label": "Gemini CLI",
+    "command": "gemini",
+    "npmPackage": "&lt;package-if-npm&gt;",
+    "loginHint": "gemini"
+  },
+  "projectsDir": "&lt;projects-dir&gt;"
+}</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host install --config &lt;case-file.json&gt;</pre></div>
+      <p>If <code>npmPackage</code> is set, HostPair installs that package. If only <code>command</code> is set, install the CLI on the host yourself. <code>--agent</code> on the command line still names a built-in use case.</p>
+    </section>
+
+    <section>
+      <h2>Ship another built-in agent</h2>
+      <p class="note">This note is for HostPair maintainers. Add a registry entry with id, label, command, npmPackage, loginHint, and the host/client purpose fields. Then add a host page and a separate client page.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><a href="index.html">Choose a role</a></div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

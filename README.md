@@ -1,20 +1,21 @@
 # HostPair
 
-`@x12i/hostpair` pairs an **SSH host** with **clients**. The host holds the projects and the signed-in coding agent. Clients connect to use that agent.
+`@x12i/hostpair` pairs an **SSH host** with **clients**. The host holds the projects. Clients connect to work on those projects. A coding agent signed in on the host is optional.
 
 HostPair was previously published as `cc-toolbox`. The `cctoolbox` command remains as an alias.
 
 Host setup and client setup are separate jobs, often done by different people. Use the host guide on the host. Use the client guide on the client.
 
-**Why connect:** work on projects that stay on the host, using the coding agent already signed in there.
+**Why connect:** work on projects that stay on the host.
 
-Built-in use cases:
+Use cases:
 
+- no `--agent`, or `--agent ssh` — generic SSH host
 - `--agent chatgpt` — ChatGPT via Codex CLI
 - `--agent claude` — Claude Code
 - `--open-cursor` — edit a host project in Cursor over SSH
 
-The agent list is extendable. Add another coding agent in the CLI registry, then publish separate host and client guides for that agent. See [extend](https://download.x12i.com/hostpair/extend.html).
+Another CLI can live on the same host. Install it there, or name it in a local case file. See [Use another agent](https://download.x12i.com/hostpair/another-agent.html).
 
 Machine-specific values such as usernames, hostnames, addresses, and project paths are **not** baked into this package. Pass them at runtime, or load a local JSON file with `--config`.
 
@@ -52,6 +53,13 @@ Any of the above installs the global command `hostpair`. `cctoolbox` still works
 
 Run this **on the host machine**.
 
+SSH host: [host-ssh.html](https://download.x12i.com/hostpair/host-ssh.html)
+
+```bash
+hostpair host install --projects-dir <projects-dir>
+hostpair host validate --projects-dir <projects-dir>
+```
+
 ChatGPT host: [host-chatgpt.html](https://download.x12i.com/hostpair/host-chatgpt.html)
 
 ```bash
@@ -75,12 +83,12 @@ hostpair host install --config <case-file.json>
 ```
 
 - Auto-detects the OS.
-- Installs: SSH server, Node.js, Git, the chosen agent, optional Cursor, firewall rules (Windows).
+- Installs: SSH server, Node.js, Git, optional Cursor, firewall rules (Windows). A named or custom agent is installed when one is selected.
 - Creates `<projects-dir>` only when you pass `--projects-dir` or `projectsDir` in the config file.
 - On Windows, run from an **Administrator PowerShell**.
 - On Ubuntu, you'll be prompted for your `sudo` password.
 
-Then give clients the connection card: SSH user, host, remote path, and agent.
+Then give clients the connection card: SSH user, host, remote path, and agent when one is in use.
 
 `hostpair server ...` remains an alias for `hostpair host ...`.
 
@@ -96,6 +104,14 @@ Run this **on the client workstation**.
 hostpair client install
 hostpair client validate
 ```
+
+SSH host: [client-ssh.html](https://download.x12i.com/hostpair/client-ssh.html)
+
+```bash
+hostpair connect user@host --path <remote-path>
+```
+
+After SSH: `cd <remote-path>`.
 
 ChatGPT host: [client-chatgpt.html](https://download.x12i.com/hostpair/client-chatgpt.html)
 
@@ -138,13 +154,31 @@ Client overview: [client.html](https://download.x12i.com/hostpair/client.html)
 ```json
 {
   "role": "host",
-  "agent": "chatgpt",
+  "agent": "ssh",
   "projectsDir": "<projects-dir>",
   "sshUser": "<user>",
   "connectHost": "<host>",
   "remotePath": "<remote-path>"
 }
 ```
+
+`agent` may be `ssh`, `chatgpt`, `claude`, or a custom object:
+
+```json
+{
+  "role": "host",
+  "agent": {
+    "id": "gemini",
+    "label": "Gemini CLI",
+    "command": "gemini",
+    "npmPackage": "<package-if-npm>",
+    "loginHint": "gemini"
+  },
+  "projectsDir": "<projects-dir>"
+}
+```
+
+If `npmPackage` is set, host install installs that package. If only `command` is set, install the CLI on the host yourself. `--agent` on the command line names a built-in use case.
 
 Keep real case files outside this package.
 
@@ -155,39 +189,36 @@ Keep real case files outside this package.
 | Command | Description |
 |---|---|
 | `hostpair agents` | List use cases and the purpose of each connect |
-| `hostpair host install` | Install host-side tooling for one agent |
+| `hostpair host install` | Install host-side tooling. Add `--agent` for a named coding agent |
 | `hostpair host validate` | Check host-side tooling |
 | `hostpair client install` | Install client-side tooling |
 | `hostpair client validate` | Check client-side tooling |
+| `hostpair connect user@host` | SSH into a host to work on host projects |
 | `hostpair connect user@host --agent <id>` | SSH into a host for that agent use case |
 | `hostpair connect user@host --open-cursor` | Open Cursor in remote-SSH mode |
 | `hostpair doctor` | Run host + client checks on this machine |
 | `hostpair --help` | Show usage |
 | `hostpair --version` | Show version |
 
-**Flags:** `--agent chatgpt\|claude`, `--config <file>`, `--projects-dir <path>`, `--os ubuntu\|windows\|mac`, `--dry-run`, `--yes`, `--path <remote-path>`, `--open-cursor`
+**Flags:** `--agent ssh\|chatgpt\|claude`, `--config <file>`, `--projects-dir <path>`, `--os ubuntu\|windows\|mac`, `--dry-run`, `--yes`, `--path <remote-path>`, `--open-cursor`
 
-`--agent` also accepts aliases such as `codex`, `gpt`, and `claude-code`.
+`--agent` also accepts aliases such as `generic`, `codex`, `gpt`, and `claude-code`.
 
 ---
 
-## Extend with another agent
+## Use another agent
 
-Add a new entry to the agent registry with:
+Start with the SSH host. Install the other CLI on the host, or name it in a local case file with `id`, `command`, and optional `npmPackage`. Then give clients a separate client guide.
 
-- `id`, `label`, `command`, `npmPackage`, `loginHint`
-- `purpose`, `hostPurpose`, `connectPurpose`, `afterConnect`
-- optional aliases and Windows PATH fallbacks
-
-Host install, validate, `hostpair agents`, and connect purpose text all read that registry. Then add a host page and a separate client page.
+HostPair maintainers can ship another built-in agent by adding a registry entry and separate host and client pages.
 
 ---
 
 ## What gets installed
 
-**Host (Ubuntu):** openssh-server, git, curl, build-essential, Node.js LTS, the chosen agent, optional Cursor.
+**Host (Ubuntu):** openssh-server, git, curl, build-essential, Node.js LTS, optional Cursor. The chosen agent is installed when `--agent chatgpt`, `--agent claude`, or a custom case-file agent with `npmPackage` is used.
 
-**Host (Windows):** OpenSSH Server, firewall rules (22, 3000-3999), Node.js, Git, the chosen agent, optional Cursor.
+**Host (Windows):** OpenSSH Server, firewall rules (22, 3000-3999), Node.js, Git, optional Cursor. The chosen agent is installed under the same conditions.
 
 **Client (Ubuntu):** openssh-client, optional Cursor.
 
@@ -202,4 +233,4 @@ Host install, validate, `hostpair agents`, and connect purpose text all read tha
 - This tool shells out to real system package managers (`apt`, `winget`, `npm`, `snap`, `brew`). `--dry-run` shows the commands first.
 - Optional steps (Cursor) do not abort the whole run.
 - Runtime dependencies: none. The published CLI uses the Node.js standard library.
-- Guides: [overview](https://download.x12i.com/hostpair/index.html), [host](https://download.x12i.com/hostpair/host.html), [client](https://download.x12i.com/hostpair/client.html).
+- Guides: [overview](https://download.x12i.com/hostpair/index.html), [host](https://download.x12i.com/hostpair/host.html), [client](https://download.x12i.com/hostpair/client.html), [SSH host](https://download.x12i.com/hostpair/host-ssh.html).

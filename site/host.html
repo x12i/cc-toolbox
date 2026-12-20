@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HostPair host setup</title>
-  <meta name="description" content="Host-only setup. Choose ChatGPT or Claude for this SSH host.">
+  <meta name="description" content="Host-only setup. Choose an SSH host, a ChatGPT host, or a Claude host.">
   <link rel="canonical" href="https://download.x12i.com/hostpair/host.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +24,7 @@
 
   <main class="wrap">
     <nav class="subnav" aria-label="Host use case">
+      <a href="host-ssh.html">SSH</a>
       <a href="host-chatgpt.html">ChatGPT</a>
       <a href="host-claude.html">Claude</a>
     </nav>
@@ -31,19 +32,23 @@
     <section class="hero">
       <div class="eyebrow">Host guide</div>
       <h1>Set up this machine as the host.</h1>
-      <p class="lede">Run these steps on the host itself. Choose the agent that will live here. After sign-in, send clients the host connection card. Client setup is a separate guide.</p>
+      <p class="lede">Run these steps on the host itself. Start with an SSH host, or choose ChatGPT or Claude if that agent will live here. After setup, send clients the host connection card. Client setup is a separate guide.</p>
     </section>
 
     <section>
       <div class="purpose">
         <strong>Host purpose</strong>
-        Hold the projects and the signed-in coding agent. Clients come here to use that agent.
+        Hold the projects on this machine. Clients come here to work on those projects over SSH or Cursor.
       </div>
     </section>
 
     <section>
-      <h2>Choose the host agent</h2>
+      <h2>Choose what this host provides</h2>
       <div class="role-pick">
+        <a class="card card-link" href="host-ssh.html">
+          <h3>SSH host</h3>
+          <p>Install SSH so clients can work on projects that stay here. No named coding agent is required.</p>
+        </a>
         <a class="card card-link" href="host-chatgpt.html">
           <h3>ChatGPT host</h3>
           <p>Install Codex CLI, then sign in with ChatGPT on this host.</p>
@@ -57,7 +62,7 @@
   </main>
 
   <footer>
-    <div class="wrap"><a href="index.html">Choose a role</a> · <a href="extend.html">Add another agent</a></div>
+    <div class="wrap"><a href="index.html">Choose a role</a> · <a href="another-agent.html">Use another agent</a></div>
   </footer>
   <script src="app.js"></script>
 </body>

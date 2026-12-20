@@ -6,8 +6,13 @@ const { getSteps } = require('../lib/steps');
 const { getChecks } = require('../lib/validate');
 
 describe('getSteps', () => {
-  it('requires an agent for host steps', () => {
-    assert.throws(() => getSteps('host', 'windows', {}), /requires --agent/);
+  it('sets up a generic SSH host without an agent package', () => {
+    const steps = getSteps('host', 'windows', {});
+    const text = steps.map((step) => `${step.name}\n${step.cmd}`).join('\n');
+    assert.match(text, /OpenSSH Server/);
+    assert.doesNotMatch(text, /@openai\/codex/);
+    assert.doesNotMatch(text, /@anthropic-ai\/claude-code/);
+    assert.doesNotMatch(text, /Create projects directory/);
   });
 
   it('installs Codex for chatgpt and skips a projects dir when none is given', () => {
@@ -25,6 +30,32 @@ describe('getSteps', () => {
     assert.match(text, /@anthropic-ai\/claude-code/);
     assert.match(text, /mkdir -p '\/srv\/work'/);
   });
+
+  it('installs a custom agent npm package', () => {
+    const steps = getSteps('host', 'ubuntu', {
+      agent: {
+        id: 'gemini',
+        label: 'Gemini CLI',
+        command: 'gemini',
+        npmPackage: '@example/gemini-cli'
+      }
+    });
+    const text = steps.map((step) => `${step.name}\n${step.cmd}`).join('\n');
+    assert.match(text, /@example\/gemini-cli/);
+  });
+
+  it('does not auto-install a custom agent that has only a command', () => {
+    const steps = getSteps('host', 'ubuntu', {
+      agent: {
+        id: 'aider',
+        label: 'Aider',
+        command: 'aider'
+      }
+    });
+    const text = steps.map((step) => `${step.name}\n${step.cmd}\n${step.note || ''}`).join('\n');
+    assert.doesNotMatch(text, /npm install -g/);
+    assert.match(text, /Install aider on this host/);
+  });
 });
 
 describe('getChecks', () => {
@@ -41,5 +72,14 @@ describe('getChecks', () => {
     assert.equal(withAgent.some((check) => check.name.includes('ChatGPT')), true);
     assert.equal(withAgent.some((check) => check.name === 'Projects directory exists'), true);
     assert.match(withAgent.find((check) => check.name === 'Projects directory exists').cmd, /D:\\work/);
+  });
+
+  it('checks a custom agent command', () => {
+    const checks = getChecks({
+      platform: 'ubuntu',
+      role: 'host',
+      agent: { id: 'gemini', command: 'gemini', label: 'Gemini CLI' }
+    });
+    assert.equal(checks.some((check) => check.name === 'Gemini CLI installed'), true);
   });
 });
