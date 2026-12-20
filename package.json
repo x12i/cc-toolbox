@@ -1,6 +1,6 @@
 {
   "name": "@x12i/cc-toolbox",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Install and validate an SSH host or client for remote coding agents.",
   "bin": {
     "cctoolbox": "bin/toolbox.js"

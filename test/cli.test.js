@@ -20,6 +20,12 @@ describe('cli', () => {
     assert.doesNotMatch(res.stdout, /~\/projects/);
   });
 
+  it('prints only the version for --version', () => {
+    const res = runCli(['--version']);
+    assert.equal(res.status, 0);
+    assert.equal(res.stdout.trim(), require('../package.json').version);
+  });
+
   it('requires --agent for host install', () => {
     const res = runCli(['host', 'install', '--dry-run', '--yes']);
     assert.notEqual(res.status, 0);
