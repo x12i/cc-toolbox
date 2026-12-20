@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>cc-toolbox host setup</title>
-  <meta name="description" content="Set up an SSH host with ChatGPT Codex or Claude Code. Clients connect later and work on projects that stay on the host.">
+  <meta name="description" content="Set up an SSH host for a named coding-agent use case. Clients connect later to use the agent signed in on the host.">
   <link rel="canonical" href="https://download.x12i.com/cc-toolbox/host.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +17,11 @@
       <a class="brand" href="index.html">cc-toolbox</a>
       <nav class="nav">
         <a href="index.html">Overview</a>
+        <a href="chatgpt.html">ChatGPT</a>
+        <a href="claude.html">Claude</a>
         <a href="host.html" aria-current="page">Host</a>
         <a href="client.html">Client</a>
+        <a href="extend.html">Extend</a>
       </nav>
     </div>
   </header>
@@ -27,7 +30,14 @@
     <section class="hero">
       <div class="eyebrow">Host side</div>
       <h1>Make this machine the SSH host.</h1>
-      <p class="lede">Run these commands on the host itself. Choose the agent that should live there. Clients do not need that agent installed locally.</p>
+      <p class="lede">Run these commands on the host itself. Choose the use case that should live there. Clients connect later so they can use that signed-in agent on host projects.</p>
+    </section>
+
+    <section>
+      <div class="purpose">
+        <strong>Purpose of the host</strong>
+        Hold the projects and the signed-in coding agent. Clients come here to use that agent, not to copy the projects onto their own machines.
+      </div>
     </section>
 
     <section>
@@ -39,13 +49,13 @@
     <section>
       <h2>2. Install the host role</h2>
       <p>Windows needs an Administrator PowerShell. Ubuntu asks for sudo.</p>
-      <p>ChatGPT host, using Codex CLI:</p>
+      <p>ChatGPT use case, using Codex CLI. Full steps: <a href="chatgpt.html">ChatGPT</a>.</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox host install --agent chatgpt --projects-dir &lt;projects-dir&gt;</pre></div>
-      <p>Claude host:</p>
+      <p>Claude use case. Full steps: <a href="claude.html">Claude</a>.</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox host install --agent claude --projects-dir &lt;projects-dir&gt;</pre></div>
       <p>Or load a local case file. Flags override the file.</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox host install --config &lt;case-file.json&gt; --yes</pre></div>
-      <p class="note">If you omit <code>--projects-dir</code>, the installer does not create a projects folder.</p>
+      <p class="note">If you omit <code>--projects-dir</code>, the installer does not create a projects folder. Another agent can be added later; see <a href="extend.html">Extend</a>.</p>
     </section>
 
     <section>
@@ -54,7 +64,7 @@
       <p>Sign in once on the host console:</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>codex login</pre></div>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>claude</pre></div>
-      <p class="note">After that, every client that SSHs in reuses the host session. The connection card printed by the CLI shows the detected user, host name, and addresses for this machine.</p>
+      <p class="note">After that, every client that SSHs in reuses the host session. The connection card printed by the CLI shows the detected user, host name, addresses, and the purpose of that host agent.</p>
     </section>
 
     <section>
@@ -62,7 +72,7 @@
       <ul class="plain">
         <li>Installs and starts the SSH server, and opens the SSH firewall rule.</li>
         <li>Installs Node.js and Git if they are missing.</li>
-        <li>Installs Codex CLI or Claude Code, depending on <code>--agent</code>.</li>
+        <li>Installs the agent named by <code>--agent</code>.</li>
         <li>Installs Cursor when the platform package manager can do it.</li>
         <li>Creates <code>&lt;projects-dir&gt;</code> only when you provide it.</li>
       </ul>
@@ -71,7 +81,7 @@
   </main>
 
   <footer>
-    <div class="wrap"><a href="index.html">Overview</a> · <a href="client.html">Client instructions</a></div>
+    <div class="wrap"><a href="index.html">Overview</a> · <a href="chatgpt.html">ChatGPT</a> · <a href="claude.html">Claude</a> · <a href="client.html">Client instructions</a></div>
   </footer>
   <script src="app.js"></script>
 </body>

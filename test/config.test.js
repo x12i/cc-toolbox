@@ -43,6 +43,11 @@ describe('mergeSettings', () => {
     assert.equal(merged.agent, 'chatgpt');
     assert.equal(merged.projectsDir, '/from-flag');
   });
+
+  it('normalizes gpt to the chatgpt use case', () => {
+    const merged = mergeSettings({}, { agent: 'gpt' });
+    assert.equal(merged.agent, 'chatgpt');
+  });
 });
 
 describe('resolveConnectTarget', () => {

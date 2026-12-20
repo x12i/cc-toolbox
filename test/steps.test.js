@@ -14,6 +14,7 @@ describe('getSteps', () => {
     const steps = getSteps('host', 'windows', { agent: 'chatgpt' });
     const text = steps.map((step) => `${step.name}\n${step.cmd}`).join('\n');
     assert.match(text, /@openai\/codex/);
+    assert.match(text, /OpenAI\\Codex\\bin/);
     assert.doesNotMatch(text, /Create projects directory/);
     assert.doesNotMatch(text, /C:\\\\projects/);
   });

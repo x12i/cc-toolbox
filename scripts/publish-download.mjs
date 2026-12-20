@@ -58,7 +58,7 @@ async function main() {
   assertInstallerOrigin(installer.toString('utf8'));
   assertInstallerOrigin(installerPs1.toString('utf8'));
 
-  const siteFiles = ['index.html', 'host.html', 'client.html', 'styles.css', 'app.js'];
+  const siteFiles = ['index.html', 'host.html', 'client.html', 'chatgpt.html', 'claude.html', 'extend.html', 'styles.css', 'app.js'];
   const siteBodies = siteFiles.map((name) => {
     const text = readPublicText(join(root, 'site', name));
     assertNoLocalCaseText(text, caseValues);

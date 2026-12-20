@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>cc-toolbox client setup</title>
-  <meta name="description" content="Set up a client workstation and SSH into a cc-toolbox host. Work on projects that stay on the host.">
+  <meta name="description" content="Set up a client workstation and connect to a cc-toolbox host for a named use case: ChatGPT, Claude, or Cursor.">
   <link rel="canonical" href="https://download.x12i.com/cc-toolbox/client.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +17,11 @@
       <a class="brand" href="index.html">cc-toolbox</a>
       <nav class="nav">
         <a href="index.html">Overview</a>
+        <a href="chatgpt.html">ChatGPT</a>
+        <a href="claude.html">Claude</a>
         <a href="host.html">Host</a>
         <a href="client.html" aria-current="page">Client</a>
+        <a href="extend.html">Extend</a>
       </nav>
     </div>
   </header>
@@ -27,7 +30,14 @@
     <section class="hero">
       <div class="eyebrow">Client side</div>
       <h1>Connect a workstation to the host.</h1>
-      <p class="lede">Install the client role on the machine you sit at. Then SSH to the host and use the agent that is already signed in there.</p>
+      <p class="lede">Install the client role on the machine you sit at. Then connect for a named use case: use ChatGPT on the host, use Claude on the host, or open the host project in Cursor.</p>
+    </section>
+
+    <section>
+      <div class="purpose">
+        <strong>Purpose of connect</strong>
+        You are connecting to work on host projects with the agent already signed in there. Pass <code>--agent</code> so the session names that purpose before SSH starts.
+      </div>
     </section>
 
     <section>
@@ -44,13 +54,15 @@
     </section>
 
     <section>
-      <h2>3. Connect</h2>
-      <p>Use the user and host name from the host connection card, or from your local case file.</p>
+      <h2>3. Connect for a use case</h2>
+      <p>Use the user and host name from the host connection card, or from your local case file. List the current use cases with <code>cctoolbox agents</code>.</p>
+      <p>ChatGPT host:</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox connect user@host --agent chatgpt --path &lt;remote-path&gt;</pre></div>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>ssh user@host</pre></div>
+      <p>Claude host:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox connect user@host --agent claude --path &lt;remote-path&gt;</pre></div>
       <p>Open the remote folder in Cursor:</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox connect user@host --open-cursor --path &lt;remote-path&gt;</pre></div>
-      <p>A client config can supply the target:</p>
+      <p>A client config can supply the target and the agent:</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox connect --config &lt;client-case.json&gt;</pre></div>
     </section>
 
@@ -61,12 +73,12 @@
         <li>Change into the remote project path you were given.</li>
         <li>Run <code>codex</code> on a ChatGPT host, or <code>claude</code> on a Claude host.</li>
       </ol>
-      <p class="note">You do not sign in to the agent on the client. The host already holds that session.</p>
+      <p class="note">You do not sign in to the agent on the client. The host already holds that session. See the <a href="chatgpt.html">ChatGPT</a> and <a href="claude.html">Claude</a> use cases for the full path.</p>
     </section>
   </main>
 
   <footer>
-    <div class="wrap"><a href="index.html">Overview</a> · <a href="host.html">Host instructions</a></div>
+    <div class="wrap"><a href="index.html">Overview</a> · <a href="chatgpt.html">ChatGPT</a> · <a href="claude.html">Claude</a> · <a href="host.html">Host instructions</a></div>
   </footer>
   <script src="app.js"></script>
 </body>

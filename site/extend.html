@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cc-toolbox extend agents</title>
+  <meta name="description" content="Add another coding agent to cc-toolbox. Host install, connect purpose, and use-case listing read the same agent registry.">
+  <link rel="canonical" href="https://download.x12i.com/cc-toolbox/extend.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="index.html">cc-toolbox</a>
+      <nav class="nav">
+        <a href="index.html">Overview</a>
+        <a href="chatgpt.html">ChatGPT</a>
+        <a href="claude.html">Claude</a>
+        <a href="host.html">Host</a>
+        <a href="client.html">Client</a>
+        <a href="extend.html" aria-current="page">Extend</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Extend</div>
+      <h1>Add another host agent.</h1>
+      <p class="lede">ChatGPT and Claude are the built-in use cases. A new coding agent uses the same host, client, and connect flow. Give it an id, a purpose, and the command clients should run after SSH.</p>
+    </section>
+
+    <section>
+      <div class="purpose">
+        <strong>What stays the same</strong>
+        The host still holds the signed-in agent. Clients still SSH in to work on host projects. Connect still has to say why you are connecting.
+      </div>
+    </section>
+
+    <section>
+      <h2>Register the agent</h2>
+      <p>Add one entry to the CLI agent list. Required fields:</p>
+      <ul class="plain">
+        <li><code>id</code>, <code>label</code>, <code>command</code>, <code>npmPackage</code>, <code>loginHint</code></li>
+        <li><code>purpose</code>, <code>hostPurpose</code>, <code>connectPurpose</code>, <code>afterConnect</code></li>
+        <li>optional <code>aliases</code> and Windows PATH fallbacks</li>
+      </ul>
+      <p>After that, these commands pick up the new id:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox agents
+cctoolbox host install --agent &lt;agent-id&gt; --projects-dir &lt;projects-dir&gt;
+cctoolbox connect user@host --agent &lt;agent-id&gt; --path &lt;remote-path&gt;</pre></div>
+    </section>
+
+    <section>
+      <h2>Document the use case</h2>
+      <ol class="steps">
+        <li>Add a public page that states the connect purpose for that agent.</li>
+        <li>Keep usernames, host names, addresses, and project paths in a local config file.</li>
+        <li>Tell clients the after-SSH command from the registry, not a machine-specific script.</li>
+      </ol>
+      <p class="note">The published package stays generic. Local case files stay outside the package.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><a href="index.html">Overview</a> · <a href="chatgpt.html">ChatGPT</a> · <a href="claude.html">Claude</a></div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
