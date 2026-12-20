@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cc-toolbox ChatGPT host</title>
+  <meta name="description" content="Host-only steps for a ChatGPT SSH host using Codex CLI.">
+  <link rel="canonical" href="https://download.x12i.com/cc-toolbox/host-chatgpt.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="index.html">cc-toolbox</a>
+      <nav class="nav" aria-label="Role">
+        <a href="host.html" aria-current="page">Host</a>
+        <a href="client.html">Client</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="subnav" aria-label="Host use case">
+      <a href="host-chatgpt.html" aria-current="page">ChatGPT</a>
+      <a href="host-claude.html">Claude</a>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">Host · ChatGPT</div>
+      <h1>Make this machine the ChatGPT host.</h1>
+      <p class="lede">Run every command on this host. Sign in with ChatGPT here. Clients use a separate guide.</p>
+    </section>
+
+    <section>
+      <div class="purpose">
+        <strong>Host purpose</strong>
+        Keep ChatGPT signed in on this machine so clients can use that session on host projects.
+      </div>
+    </section>
+
+    <section>
+      <h2>1. Install cc-toolbox</h2>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>irm https://download.x12i.com/cc-toolbox/install.ps1 | iex</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>curl -fsSL https://download.x12i.com/cc-toolbox/install | bash</pre></div>
+    </section>
+
+    <section>
+      <h2>2. Install the ChatGPT host</h2>
+      <p>Windows needs an Administrator PowerShell. Ubuntu asks for sudo.</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox host install --agent chatgpt --projects-dir &lt;projects-dir&gt;</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox host validate --agent chatgpt --projects-dir &lt;projects-dir&gt;</pre></div>
+      <p>Or load a local host case file:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox host install --config &lt;case-file.json&gt; --yes</pre></div>
+    </section>
+
+    <section>
+      <h2>3. Sign in on the host</h2>
+      <p>Stay on the host console:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>codex login</pre></div>
+      <p class="note">Choose Sign in with ChatGPT. After that, clients reuse this host session.</p>
+    </section>
+
+    <section>
+      <h2>4. Hand off the connection card</h2>
+      <p>The CLI prints the detected SSH user, host name, and addresses. Give clients:</p>
+      <ul class="plain">
+        <li>SSH user</li>
+        <li>Host name or reachable address</li>
+        <li>Remote project path</li>
+        <li>Agent: ChatGPT</li>
+        <li>Client guide: <code>https://download.x12i.com/cc-toolbox/client-chatgpt.html</code></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><a href="host.html">Host guide</a> · <a href="index.html">Choose a role</a></div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

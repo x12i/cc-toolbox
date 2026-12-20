@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>cc-toolbox ChatGPT use case</title>
-  <meta name="description" content="Set up a ChatGPT SSH host with Codex CLI. Clients connect to use the host ChatGPT session on host projects.">
+  <title>cc-toolbox ChatGPT</title>
+  <meta name="description" content="Choose the ChatGPT host guide or the ChatGPT client guide.">
   <link rel="canonical" href="https://download.x12i.com/cc-toolbox/chatgpt.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,60 +15,36 @@
   <header class="top">
     <div class="wrap top-in">
       <a class="brand" href="index.html">cc-toolbox</a>
-      <nav class="nav">
-        <a href="index.html">Overview</a>
-        <a href="chatgpt.html" aria-current="page">ChatGPT</a>
-        <a href="claude.html">Claude</a>
+      <nav class="nav" aria-label="Role">
         <a href="host.html">Host</a>
         <a href="client.html">Client</a>
-        <a href="extend.html">Extend</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">Use case · ChatGPT</div>
-      <h1>Connect to use ChatGPT on the host.</h1>
-      <p class="lede">This case is for a host that is signed in with ChatGPT through Codex CLI. Clients do not install or sign in to ChatGPT. They SSH in and run <code>codex</code> against projects that stay on the host.</p>
+      <div class="eyebrow">ChatGPT</div>
+      <h1>Are you the host or the client?</h1>
+      <p class="lede">ChatGPT host setup and ChatGPT client setup are separate guides for different people.</p>
     </section>
 
     <section>
-      <div class="purpose">
-        <strong>Purpose of this connect</strong>
-        Use the host ChatGPT session. After SSH, change into the remote project and run <code>codex</code>.
+      <div class="role-pick">
+        <a class="card card-link" href="host-chatgpt.html">
+          <h3>ChatGPT host</h3>
+          <p>Install Codex CLI and sign in with ChatGPT on the host.</p>
+        </a>
+        <a class="card card-link" href="client-chatgpt.html">
+          <h3>ChatGPT client</h3>
+          <p>Connect from a workstation and run <code>codex</code> on the host.</p>
+        </a>
       </div>
-    </section>
-
-    <section>
-      <h2>Host</h2>
-      <p>Run these on the ChatGPT host. Windows needs an Administrator PowerShell.</p>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>irm https://download.x12i.com/cc-toolbox/install.ps1 | iex
-cctoolbox host install --agent chatgpt --projects-dir &lt;projects-dir&gt;
-cctoolbox host validate --agent chatgpt --projects-dir &lt;projects-dir&gt;
-codex login</pre></div>
-      <p class="note">Choose Sign in with ChatGPT on the host console. After that, every client reuses this session.</p>
-    </section>
-
-    <section>
-      <h2>Client</h2>
-      <p>Run these on the workstation you sit at.</p>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox client install
-cctoolbox connect user@host --agent chatgpt --path &lt;remote-path&gt;</pre></div>
-      <p>The connect command prints the ChatGPT purpose, then opens SSH. After login:</p>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cd &lt;remote-path&gt;
-codex</pre></div>
-    </section>
-
-    <section>
-      <h2>Cursor on the same host</h2>
-      <p>If you also want the remote folder in Cursor:</p>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox connect user@host --agent chatgpt --open-cursor --path &lt;remote-path&gt;</pre></div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap"><a href="index.html">Overview</a> · <a href="claude.html">Claude use case</a> · <a href="client.html">Client instructions</a></div>
+    <div class="wrap"><a href="index.html">Choose a role</a></div>
   </footer>
   <script src="app.js"></script>
 </body>

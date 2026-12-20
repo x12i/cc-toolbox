@@ -2,15 +2,17 @@
 
 One CLI to turn a machine into an **SSH host** or a **client**, then connect them for a named use case.
 
+Host setup and client setup are separate jobs, often done by different people. Use the host guide on the host. Use the client guide on the client.
+
 **Why connect:** work on projects that stay on the host, using the coding agent already signed in there.
 
 Built-in use cases:
 
-- `--agent chatgpt` — ChatGPT via Codex CLI. Sign in with ChatGPT on the host. Clients SSH in and run `codex`.
-- `--agent claude` — Claude Code. Sign in on the host. Clients SSH in and run `claude`.
-- `--open-cursor` — edit a host project in Cursor over SSH.
+- `--agent chatgpt` — ChatGPT via Codex CLI
+- `--agent claude` — Claude Code
+- `--open-cursor` — edit a host project in Cursor over SSH
 
-The agent list is extendable. Add another coding agent in the CLI registry, then use the same host/client commands with the new `--agent` id. See [extend](https://download.x12i.com/cc-toolbox/extend.html).
+The agent list is extendable. Add another coding agent in the CLI registry, then publish separate host and client guides for that agent. See [extend](https://download.x12i.com/cc-toolbox/extend.html).
 
 Machine-specific values such as usernames, hostnames, addresses, and project paths are **not** baked into this package. Pass them at runtime, or load a local JSON file with `--config`.
 
@@ -42,56 +44,29 @@ npm install -g @x12i/cc-toolbox
 
 Any of the above installs the same global command: `cctoolbox`
 
-List the current use cases:
-
-```bash
-cctoolbox agents
-```
-
 ---
 
-## Use cases
-
-### ChatGPT host
-
-Purpose: clients connect so they can use the host ChatGPT session on host projects.
-
-```bash
-cctoolbox host install --agent chatgpt --projects-dir <projects-dir>
-codex login
-cctoolbox connect user@host --agent chatgpt --path <remote-path>
-```
-
-After SSH: `cd <remote-path>` then `codex`.
-
-Guide: [ChatGPT use case](https://download.x12i.com/cc-toolbox/chatgpt.html)
-
-### Claude host
-
-Purpose: clients connect so they can use the host Claude Code session on host projects.
-
-```bash
-cctoolbox host install --agent claude --projects-dir <projects-dir>
-claude
-cctoolbox connect user@host --agent claude --path <remote-path>
-```
-
-After SSH: `cd <remote-path>` then `claude`.
-
-Guide: [Claude use case](https://download.x12i.com/cc-toolbox/claude.html)
-
----
-
-## Host setup
+## Host guide
 
 Run this **on the host machine**.
 
+ChatGPT host: [host-chatgpt.html](https://download.x12i.com/cc-toolbox/host-chatgpt.html)
+
 ```bash
 cctoolbox host install --agent chatgpt --projects-dir <projects-dir>
-cctoolbox host install --agent claude --projects-dir <projects-dir>
+cctoolbox host validate --agent chatgpt --projects-dir <projects-dir>
+codex login
 ```
 
-Or load a local case file:
+Claude host: [host-claude.html](https://download.x12i.com/cc-toolbox/host-claude.html)
+
+```bash
+cctoolbox host install --agent claude --projects-dir <projects-dir>
+cctoolbox host validate --agent claude --projects-dir <projects-dir>
+claude
+```
+
+Or load a local host case file:
 
 ```bash
 cctoolbox host install --config <case-file.json>
@@ -103,49 +78,42 @@ cctoolbox host install --config <case-file.json>
 - On Windows, run from an **Administrator PowerShell**.
 - On Ubuntu, you'll be prompted for your `sudo` password.
 
-Preview without making changes:
-
-```bash
-cctoolbox host install --agent chatgpt --projects-dir <projects-dir> --dry-run
-```
-
-Skip confirmation prompts:
-
-```bash
-cctoolbox host install --config <case-file.json> --yes
-```
-
-Then validate:
-
-```bash
-cctoolbox host validate --config <case-file.json>
-```
-
-Sign in once **on the host**, using the command for that agent (`codex login` or `claude`). After that, clients that SSH in reuse the host session.
+Then give clients the connection card: SSH user, host, remote path, and agent.
 
 `cctoolbox server ...` remains an alias for `cctoolbox host ...`.
 
+Host overview: [host.html](https://download.x12i.com/cc-toolbox/host.html)
+
 ---
 
-## Client setup
+## Client guide
 
-Run this **on each client workstation**.
+Run this **on the client workstation**.
 
 ```bash
 cctoolbox client install
 cctoolbox client validate
 ```
 
-Connect for a named use case:
+ChatGPT host: [client-chatgpt.html](https://download.x12i.com/cc-toolbox/client-chatgpt.html)
 
 ```bash
 cctoolbox connect user@host --agent chatgpt --path <remote-path>
+```
+
+After SSH: `cd <remote-path>` then `codex`.
+
+Claude host: [client-claude.html](https://download.x12i.com/cc-toolbox/client-claude.html)
+
+```bash
 cctoolbox connect user@host --agent claude --path <remote-path>
 ```
 
+After SSH: `cd <remote-path>` then `claude`.
+
 The connect command prints the purpose before it opens SSH.
 
-Or launch Cursor in remote mode:
+Cursor remote mode:
 
 ```bash
 cctoolbox connect user@host --open-cursor --path <remote-path>
@@ -156,6 +124,8 @@ A client config file can supply `sshUser`, `connectHost`, `agent`, and `remotePa
 ```bash
 cctoolbox connect --config <client-case.json>
 ```
+
+Client overview: [client.html](https://download.x12i.com/cc-toolbox/client.html)
 
 ---
 
@@ -207,7 +177,7 @@ Add a new entry to the agent registry with:
 - `purpose`, `hostPurpose`, `connectPurpose`, `afterConnect`
 - optional aliases and Windows PATH fallbacks
 
-Host install, validate, `cctoolbox agents`, and connect purpose text all read that registry. Then add a public use-case page and keep machine-specific values in local config.
+Host install, validate, `cctoolbox agents`, and connect purpose text all read that registry. Then add a host page and a separate client page.
 
 ---
 
@@ -230,4 +200,4 @@ Host install, validate, `cctoolbox agents`, and connect purpose text all read th
 - This tool shells out to real system package managers (`apt`, `winget`, `npm`, `snap`, `brew`). `--dry-run` shows the commands first.
 - Optional steps (Cursor) do not abort the whole run.
 - Runtime dependencies: none. The published CLI uses the Node.js standard library.
-- Guides: [overview](https://download.x12i.com/cc-toolbox/index.html), [ChatGPT](https://download.x12i.com/cc-toolbox/chatgpt.html), [Claude](https://download.x12i.com/cc-toolbox/claude.html), [host](https://download.x12i.com/cc-toolbox/host.html), [client](https://download.x12i.com/cc-toolbox/client.html), [extend](https://download.x12i.com/cc-toolbox/extend.html).
+- Guides: [overview](https://download.x12i.com/cc-toolbox/index.html), [host](https://download.x12i.com/cc-toolbox/host.html), [client](https://download.x12i.com/cc-toolbox/client.html).

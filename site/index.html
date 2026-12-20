@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>cc-toolbox</title>
-  <meta name="description" content="Connect to an SSH host to use the coding agent signed in there. Built-in use cases: ChatGPT and Claude. The agent list can be extended.">
+  <meta name="description" content="Choose the host guide or the client guide. Host and client are separate jobs, often done by different people.">
   <link rel="canonical" href="https://download.x12i.com/cc-toolbox/index.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,101 +15,38 @@
   <header class="top">
     <div class="wrap top-in">
       <a class="brand" href="index.html">cc-toolbox</a>
-      <nav class="nav">
-        <a href="index.html" aria-current="page">Overview</a>
-        <a href="chatgpt.html">ChatGPT</a>
-        <a href="claude.html">Claude</a>
+      <nav class="nav" aria-label="Role">
         <a href="host.html">Host</a>
         <a href="client.html">Client</a>
-        <a href="extend.html">Extend</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">SSH host and client setup</div>
-      <h1>Connect for a named use case.</h1>
-      <p class="lede">You connect so you can work on projects that stay on the host, using the coding agent already signed in there. Pick ChatGPT or Claude today. Add another agent later with the same host and client flow.</p>
-      <div class="cta">
-        <a class="btn btn-accent" href="chatgpt.html">ChatGPT use case</a>
-        <a class="btn btn-ghost" href="claude.html">Claude use case</a>
+      <div class="eyebrow">Start here</div>
+      <h1>Which machine are you on?</h1>
+      <p class="lede">The host person and the client person follow different guides. Pick the role for the machine in front of you.</p>
+    </section>
+
+    <section>
+      <div class="role-pick">
+        <a class="card card-link" href="host.html">
+          <h3>I am setting up the host</h3>
+          <p>This machine will hold the projects and the signed-in coding agent. Use this guide only on the host.</p>
+        </a>
+        <a class="card card-link" href="client.html">
+          <h3>I am connecting as a client</h3>
+          <p>This workstation will SSH to a host and use the agent already signed in there. Use this guide only on the client.</p>
+        </a>
       </div>
-    </section>
-
-    <section>
-      <div class="purpose">
-        <strong>Purpose of connect</strong>
-        You connect to reach the host agent and the host projects. Pass <code>--agent chatgpt</code> or <code>--agent claude</code> so the session says which agent you came to use.
-      </div>
-    </section>
-
-    <section>
-      <h2>Install the CLI</h2>
-      <p class="note">Requires Node.js and npm. The same <code>cctoolbox</code> command works on Windows, macOS, and Linux.</p>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>irm https://download.x12i.com/cc-toolbox/install.ps1 | iex</pre></div>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>curl -fsSL https://download.x12i.com/cc-toolbox/install | bash</pre></div>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>npm install -g @x12i/cc-toolbox</pre></div>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox agents</pre></div>
-    </section>
-
-    <section>
-      <h2>Sub use cases</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>ChatGPT</h3>
-          <p>The host signs in with ChatGPT and runs Codex CLI. Clients SSH in and run <code>codex</code> on host projects.</p>
-          <p><a href="chatgpt.html">ChatGPT host and client steps</a></p>
-        </article>
-        <article class="card">
-          <h3>Claude</h3>
-          <p>The host signs in to Claude Code. Clients SSH in and run <code>claude</code> on host projects.</p>
-          <p><a href="claude.html">Claude host and client steps</a></p>
-        </article>
-        <article class="card">
-          <h3>Extend</h3>
-          <p>Add another coding agent to the registry. Host install, connect purpose, and <code>cctoolbox agents</code> pick it up from there.</p>
-          <p><a href="extend.html">How to add an agent</a></p>
-        </article>
-      </div>
-    </section>
-
-    <section>
-      <h2>Choose a role</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Host</h3>
-          <p>Turn a machine into the SSH host. Pick the agent that should live there. Sign in once on the host.</p>
-          <p><a href="host.html">Host instructions</a></p>
-        </article>
-        <article class="card">
-          <h3>Client</h3>
-          <p>Install SSH and optional Cursor on a workstation, then connect with a named use case.</p>
-          <p><a href="client.html">Client instructions</a></p>
-        </article>
-        <article class="card">
-          <h3>Local config</h3>
-          <p>Keep machine-specific values out of the package. Pass flags, or load a JSON file with <code>--config</code>.</p>
-        </article>
-      </div>
-    </section>
-
-    <section>
-      <h2>Shortest path</h2>
-      <ol class="steps">
-        <li>On the host: <code>cctoolbox host install --agent chatgpt --projects-dir &lt;projects-dir&gt;</code> or <code>--agent claude</code>.</li>
-        <li>On the host: sign in with <code>codex login</code> or <code>claude</code>.</li>
-        <li>On the client: <code>cctoolbox client install</code></li>
-        <li>On the client: <code>cctoolbox connect user@host --agent chatgpt --path &lt;remote-path&gt;</code></li>
-        <li>After SSH: change into the project and run <code>codex</code> or <code>claude</code>.</li>
-      </ol>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
       Guides stay generic. Put real host names, users, and paths in a local case file.
-      <div><a href="https://www.npmjs.com/package/@x12i/cc-toolbox">npm</a> · <a href="https://github.com/x12i/cc-toolbox">GitHub</a></div>
+      <div><a href="https://www.npmjs.com/package/@x12i/cc-toolbox">npm</a> · <a href="https://github.com/x12i/cc-toolbox">GitHub</a> · <a href="extend.html">Add another agent</a></div>
     </div>
   </footer>
   <script src="app.js"></script>

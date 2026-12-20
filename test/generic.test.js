@@ -37,4 +37,20 @@ describe('generic published files', () => {
       }
     }
   });
+
+  it('keeps host guides free of client setup commands', () => {
+    for (const name of ['host.html', 'host-chatgpt.html', 'host-claude.html']) {
+      const text = fs.readFileSync(path.join(root, 'site', name), 'utf8');
+      assert.doesNotMatch(text, /cctoolbox client install/);
+      assert.doesNotMatch(text, /cctoolbox connect/);
+    }
+  });
+
+  it('keeps client guides free of host setup commands', () => {
+    for (const name of ['client.html', 'client-chatgpt.html', 'client-claude.html']) {
+      const text = fs.readFileSync(path.join(root, 'site', name), 'utf8');
+      assert.doesNotMatch(text, /cctoolbox host install/);
+      assert.doesNotMatch(text, /codex login/);
+    }
+  });
 });
