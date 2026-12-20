@@ -129,6 +129,38 @@ ol.steps li, ul.plain li { margin: 8px 0; }
 }
 .purpose strong { display: block; margin-bottom: 6px; }
 footer { padding: 40px 0 56px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 36px; }
+.handoff-backdrop {
+  position: fixed; inset: 0; z-index: 8;
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.handoff-dialog {
+  position: fixed; z-index: 9;
+  inset: 8% 6%;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+}
+.handoff-dialog textarea, .handoff-dialog pre {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.handoff-dialog pre {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font: 500 13px/1.5 var(--font-mono);
+  white-space: pre-wrap;
+}
+.handoff-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+button.btn { border: 0; cursor: pointer; font: inherit; }
 @media (max-width: 720px) {
   .top-in { flex-wrap: wrap; padding: 10px 0; }
   .nav { margin-left: 0; width: 100%; }

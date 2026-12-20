@@ -43,7 +43,7 @@
       <ol class="steps">
         <li>Set up the SSH host.</li>
         <li>Install the other CLI on the host and sign in there.</li>
-        <li>Give clients the SSH user, host, remote path, and the command to run after login.</li>
+        <li>Share the remote project paths, then give clients the client file, SSH user, host, and the command to run after login.</li>
       </ol>
       <p class="note">Clients still SSH in and run that command on the host. They do not sign in on the client workstation.</p>
     </section>
@@ -70,11 +70,21 @@
       <h2>Ship another built-in agent</h2>
       <p class="note">This note is for HostPair maintainers. Add a registry entry with id, label, command, npmPackage, loginHint, and the host/client purpose fields. Then add a host page and a separate client page.</p>
     </section>
+    <section>
+      <p>
+        <button type="button" class="btn btn-ghost" data-handoff
+          data-handoff-id="another-agent"
+          data-handoff-label="Use another agent"
+          data-handoff-role="guide"
+          data-handoff-usecase="">Ask an agent about this page</button>
+      </p>
+    </section>
   </main>
 
   <footer>
     <div class="wrap"><a href="index.html">Choose a role</a></div>
   </footer>
+  <script src="handoff.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

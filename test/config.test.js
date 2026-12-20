@@ -42,6 +42,23 @@ describe('loadConfig', () => {
     fs.rmSync(dir, { recursive: true, force: true });
   });
 
+  it('loads remotePaths and hostOs', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hostpair-config-'));
+    const file = path.join(dir, 'case.json');
+    fs.writeFileSync(file, JSON.stringify({
+      role: 'client',
+      sshUser: 'dev',
+      connectHost: 'build-box',
+      remotePath: '/srv/app',
+      remotePaths: ['/srv/app', '/srv/api'],
+      hostOs: 'ubuntu'
+    }));
+    const config = loadConfig(file);
+    assert.deepEqual(config.remotePaths, ['/srv/app', '/srv/api']);
+    assert.equal(config.hostOs, 'ubuntu');
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+
   it('loads a custom agent object', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hostpair-config-'));
     const file = path.join(dir, 'case.json');

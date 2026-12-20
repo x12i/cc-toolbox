@@ -65,21 +65,41 @@
     </section>
 
     <section>
-      <h2>4. Hand off the connection card</h2>
-      <p>The CLI prints the detected SSH user, host name, and addresses. Give clients:</p>
+      <h2>4. Share the remote project paths</h2>
+      <p>The projects directory is the folder this host holds. A remote project path is a folder a client can open. If they are the same folder, use that folder. If the client should open one project inside it, use that project folder.</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host share --agent chatgpt --path &lt;remote-path&gt;</pre></div>
+      <p>Several paths, for example six:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host share --agent chatgpt --path &lt;remote-path-1&gt; --path &lt;remote-path-2&gt; --path &lt;remote-path-3&gt; --path &lt;remote-path-4&gt; --path &lt;remote-path-5&gt; --path &lt;remote-path-6&gt;</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host share --agent chatgpt --ui</pre></div>
+    </section>
+
+    <section>
+      <h2>5. Hand off the client file</h2>
+      <p>Share writes <code>hostpair-client.json</code>. Give clients:</p>
       <ul class="plain">
+        <li>The client file</li>
         <li>SSH user</li>
         <li>Host name or reachable address</li>
-        <li>Remote project path</li>
+        <li>Remote project path, or the list of remote project paths</li>
         <li>Agent: ChatGPT</li>
         <li>Client guide: <code>https://download.x12i.com/hostpair/client-chatgpt.html</code></li>
       </ul>
+    </section>
+    <section>
+      <p>
+        <button type="button" class="btn btn-ghost" data-handoff
+          data-handoff-id="host-chatgpt"
+          data-handoff-label="ChatGPT host guide"
+          data-handoff-role="host"
+          data-handoff-usecase="chatgpt">Ask an agent about this page</button>
+      </p>
     </section>
   </main>
 
   <footer>
     <div class="wrap"><a href="host.html">Host guide</a> · <a href="index.html">Choose a role</a></div>
   </footer>
+  <script src="handoff.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

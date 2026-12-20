@@ -19,6 +19,7 @@ describe('cli', () => {
     assert.equal(res.status, 0);
     assert.match(res.stdout, /HostPair/);
     assert.match(res.stdout, /hostpair host install \[--agent ssh\|chatgpt\|claude\]/);
+    assert.match(res.stdout, /hostpair host share/);
     assert.match(res.stdout, /Purpose of connect/);
     assert.match(res.stdout, /hostpair agents/);
     assert.match(res.stdout, /Work on projects that stay on the host over SSH or Cursor/);

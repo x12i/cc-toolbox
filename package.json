@@ -1,6 +1,6 @@
 {
   "name": "@x12i/hostpair",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Pair an SSH host with clients so they can work on projects that stay on the host.",
   "bin": {
     "hostpair": "bin/hostpair.js",
@@ -46,12 +46,16 @@
     "darwin"
   ],
   "scripts": {
-    "test": "node --test",
+    "test": "node scripts/build-handoff.mjs && node --test",
+    "build:handoff": "node scripts/build-handoff.mjs",
     "pack:check": "node scripts/check-pack.mjs",
     "publish:download": "node scripts/publish-download.mjs",
     "publish:npm": "npm publish --access public"
   },
   "devDependencies": {
-    "@aws-sdk/client-s3": "^3.1184.0"
+    "@aws-sdk/client-s3": "^3.1184.0",
+    "@x12i/handoff-client": "^1.2.0",
+    "@x12i/handoff-ui": "^1.2.0",
+    "esbuild": "^0.28.2"
   }
 }

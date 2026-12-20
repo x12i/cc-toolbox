@@ -32,7 +32,7 @@
     <section class="hero">
       <div class="eyebrow">Client · Claude</div>
       <h1>Connect to use Claude Code on the host.</h1>
-      <p class="lede">Run every command on this client workstation. Ask the host person for the SSH user, host, and remote path. Do not sign in to Claude here.</p>
+      <p class="lede">Run every command on this client workstation. Ask the host person for the client file, or for the SSH user, host, and remote project path. Do not sign in to Claude here.</p>
     </section>
 
     <section>
@@ -56,24 +56,38 @@
 
     <section>
       <h2>3. Connect</h2>
+      <p>Use the client file from the host person:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair connect --config hostpair-client.json</pre></div>
+      <p>If that file lists several remote project paths, pick one:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair connect --config hostpair-client.json --path &lt;remote-path&gt;</pre></div>
+      <p>Manual fallback:</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair connect user@host --agent claude --path &lt;remote-path&gt;</pre></div>
-      <p>Or load the client case file you were given:</p>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair connect --config &lt;client-case.json&gt;</pre></div>
       <p>Open the remote folder in Cursor:</p>
-      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair connect user@host --agent claude --open-cursor --path &lt;remote-path&gt;</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair connect --config hostpair-client.json --open-cursor</pre></div>
     </section>
 
     <section>
       <h2>4. Work on the host</h2>
+      <p>Connect starts in the chosen remote project path when the client file includes the host OS. Then run <code>claude</code>. If you used the manual fallback:</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cd &lt;remote-path&gt;
 claude</pre></div>
       <p class="note">The host already holds the Claude Code session.</p>
+    </section>
+    <section>
+      <p>
+        <button type="button" class="btn btn-ghost" data-handoff
+          data-handoff-id="client-claude"
+          data-handoff-label="Claude client guide"
+          data-handoff-role="client"
+          data-handoff-usecase="claude">Ask an agent about this page</button>
+      </p>
     </section>
   </main>
 
   <footer>
     <div class="wrap"><a href="client.html">Client guide</a> · <a href="index.html">Choose a role</a></div>
   </footer>
+  <script src="handoff.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

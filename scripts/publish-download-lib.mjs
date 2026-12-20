@@ -38,8 +38,15 @@ const GENERIC_SKIP = new Set([
   '<user>',
   '<host>',
   '<remote-path>',
+  '<remote-path-1>',
+  '<remote-path-2>',
+  '<remote-path-3>',
+  '<remote-path-4>',
+  '<remote-path-5>',
+  '<remote-path-6>',
   '<case-file.json>',
-  '<client-case.json>'
+  '<client-case.json>',
+  'hostpair-client.json'
 ]);
 
 export function sha256(bytes) {
@@ -183,7 +190,7 @@ export async function assertPublicRelease(origin, version, fetchImpl = fetch) {
   if (!latest.ok) throw new Error(`Public latest.json is not readable (${latest.status}).`);
   const body = await latest.json();
   if (body.version !== version) throw new Error('Public latest.json version does not match the package.');
-  for (const page of ['index.html', 'host.html', 'client.html', 'ssh.html', 'host-ssh.html', 'client-ssh.html', 'host-chatgpt.html', 'host-claude.html', 'client-chatgpt.html', 'client-claude.html', 'chatgpt.html', 'claude.html', 'another-agent.html', 'extend.html', 'install.ps1']) {
+  for (const page of ['index.html', 'host.html', 'client.html', 'ssh.html', 'host-ssh.html', 'client-ssh.html', 'host-chatgpt.html', 'host-claude.html', 'client-chatgpt.html', 'client-claude.html', 'chatgpt.html', 'claude.html', 'another-agent.html', 'extend.html', 'handoff.js', 'install.ps1']) {
     const res = await fetchImpl(`${origin}/${PRODUCT_PREFIX}/${page}`, { signal: AbortSignal.timeout(30_000) });
     if (!res.ok) throw new Error(`Public ${page} is not readable (${res.status}).`);
   }

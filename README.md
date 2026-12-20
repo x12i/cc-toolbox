@@ -58,6 +58,7 @@ SSH host: [host-ssh.html](https://download.x12i.com/hostpair/host-ssh.html)
 ```bash
 hostpair host install --projects-dir <projects-dir>
 hostpair host validate --projects-dir <projects-dir>
+hostpair host share --path <remote-path>
 ```
 
 ChatGPT host: [host-chatgpt.html](https://download.x12i.com/hostpair/host-chatgpt.html)
@@ -65,6 +66,7 @@ ChatGPT host: [host-chatgpt.html](https://download.x12i.com/hostpair/host-chatgp
 ```bash
 hostpair host install --agent chatgpt --projects-dir <projects-dir>
 hostpair host validate --agent chatgpt --projects-dir <projects-dir>
+hostpair host share --agent chatgpt --path <remote-path>
 codex login
 ```
 
@@ -73,6 +75,7 @@ Claude host: [host-claude.html](https://download.x12i.com/hostpair/host-claude.h
 ```bash
 hostpair host install --agent claude --projects-dir <projects-dir>
 hostpair host validate --agent claude --projects-dir <projects-dir>
+hostpair host share --agent claude --path <remote-path>
 claude
 ```
 
@@ -88,7 +91,15 @@ hostpair host install --config <case-file.json>
 - On Windows, run from an **Administrator PowerShell**.
 - On Ubuntu, you'll be prompted for your `sudo` password.
 
-Then give clients the connection card: SSH user, host, remote path, and agent when one is in use.
+The projects directory is the folder this host holds. A remote project path is a folder a client can open. Share one path, or several:
+
+```bash
+hostpair host share --path <remote-path>
+hostpair host share --path <remote-path-1> --path <remote-path-2> --path <remote-path-3> --path <remote-path-4> --path <remote-path-5> --path <remote-path-6>
+hostpair host share --ui
+```
+
+Then give clients `hostpair-client.json`, plus the SSH user, host, remote project paths, and agent when one is in use.
 
 `hostpair server ...` remains an alias for `hostpair host ...`.
 
@@ -108,26 +119,29 @@ hostpair client validate
 SSH host: [client-ssh.html](https://download.x12i.com/hostpair/client-ssh.html)
 
 ```bash
+hostpair connect --config hostpair-client.json
 hostpair connect user@host --path <remote-path>
 ```
 
-After SSH: `cd <remote-path>`.
+If the client file lists several remote project paths, pick one with `--path`. After a manual connect: `cd <remote-path>`.
 
 ChatGPT host: [client-chatgpt.html](https://download.x12i.com/hostpair/client-chatgpt.html)
 
 ```bash
+hostpair connect --config hostpair-client.json
 hostpair connect user@host --agent chatgpt --path <remote-path>
 ```
 
-After SSH: `cd <remote-path>` then `codex`.
+After a manual connect: `cd <remote-path>` then `codex`.
 
 Claude host: [client-claude.html](https://download.x12i.com/hostpair/client-claude.html)
 
 ```bash
+hostpair connect --config hostpair-client.json
 hostpair connect user@host --agent claude --path <remote-path>
 ```
 
-After SSH: `cd <remote-path>` then `claude`.
+After a manual connect: `cd <remote-path>` then `claude`.
 
 The connect command prints the purpose before it opens SSH.
 
@@ -137,10 +151,10 @@ Cursor remote mode:
 hostpair connect user@host --open-cursor --path <remote-path>
 ```
 
-A client config file can supply `sshUser`, `connectHost`, `agent`, and `remotePath`:
+A client config file can supply `sshUser`, `connectHost`, `agent`, `remotePath`, `remotePaths`, and `hostOs`:
 
 ```bash
-hostpair connect --config <client-case.json>
+hostpair connect --config hostpair-client.json
 ```
 
 Client overview: [client.html](https://download.x12i.com/hostpair/client.html)
@@ -153,12 +167,33 @@ Client overview: [client.html](https://download.x12i.com/hostpair/client.html)
 
 ```json
 {
-  "role": "host",
+  "role": "client",
   "agent": "ssh",
-  "projectsDir": "<projects-dir>",
   "sshUser": "<user>",
   "connectHost": "<host>",
-  "remotePath": "<remote-path>"
+  "remotePath": "<remote-path>",
+  "hostOs": "ubuntu"
+}
+```
+
+Several remote project paths keep `remotePath` as the first path and list the rest in `remotePaths`:
+
+```json
+{
+  "role": "client",
+  "agent": "ssh",
+  "sshUser": "<user>",
+  "connectHost": "<host>",
+  "remotePath": "<remote-path-1>",
+  "remotePaths": [
+    "<remote-path-1>",
+    "<remote-path-2>",
+    "<remote-path-3>",
+    "<remote-path-4>",
+    "<remote-path-5>",
+    "<remote-path-6>"
+  ],
+  "hostOs": "windows"
 }
 ```
 
@@ -191,6 +226,7 @@ Keep real case files outside this package.
 | `hostpair agents` | List use cases and the purpose of each connect |
 | `hostpair host install` | Install host-side tooling. Add `--agent` for a named coding agent |
 | `hostpair host validate` | Check host-side tooling |
+| `hostpair host share` | Write a client config with one or more remote project paths |
 | `hostpair client install` | Install client-side tooling |
 | `hostpair client validate` | Check client-side tooling |
 | `hostpair connect user@host` | SSH into a host to work on host projects |
@@ -200,7 +236,9 @@ Keep real case files outside this package.
 | `hostpair --help` | Show usage |
 | `hostpair --version` | Show version |
 
-**Flags:** `--agent ssh\|chatgpt\|claude`, `--config <file>`, `--projects-dir <path>`, `--os ubuntu\|windows\|mac`, `--dry-run`, `--yes`, `--path <remote-path>`, `--open-cursor`
+**Flags:** `--agent ssh\|chatgpt\|claude`, `--config <file>`, `--projects-dir <path>`, `--os ubuntu\|windows\|mac`, `--dry-run`, `--yes`, `--path <remote-path>`, `--connect-host <host>`, `--out <file>`, `--ui`, `--open-cursor`
+
+Repeat `--path` on `host share` to offer several remote project paths.
 
 `--agent` also accepts aliases such as `generic`, `codex`, `gpt`, and `claude-code`.
 

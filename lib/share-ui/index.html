@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HostPair host share</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-handoff-page="share">
+  <header class="top">
+    <div class="wrap top-in">
+      <span class="brand">HostPair</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Host · Share</div>
+      <h1>Share the remote project paths.</h1>
+      <p class="lede">Confirm where clients should connect, then write the client file. Add one remote project path, or several.</p>
+    </section>
+
+    <section>
+      <div class="purpose">
+        <strong>Host purpose</strong>
+        Tell the client which folders on this host they can work in. The client file carries the SSH user, connect host, agent, and remote project paths.
+      </div>
+      <p>
+        <button type="button" class="btn btn-ghost" data-handoff
+          data-handoff-kind="share"
+          data-handoff-id="client-config"
+          data-handoff-label="HostPair client config"
+          data-handoff-role="host"
+          data-handoff-usecase="share">Ask an agent about this page</button>
+      </p>
+    </section>
+
+    <section>
+      <h2>1. Connection</h2>
+      <label class="field">SSH user
+        <input id="ssh-user" name="sshUser" autocomplete="username">
+      </label>
+      <label class="field">Connect host
+        <input id="connect-host" name="connectHost" list="connect-hosts">
+      </label>
+      <datalist id="connect-hosts"></datalist>
+      <p class="note" id="address-note"></p>
+      <label class="field">Agent
+        <select id="agent">
+          <option value="ssh">SSH</option>
+          <option value="chatgpt">ChatGPT</option>
+          <option value="claude">Claude</option>
+        </select>
+      </label>
+    </section>
+
+    <section>
+      <h2>2. Remote project paths</h2>
+      <p>Each path is a folder on this host that a client can open.</p>
+      <div id="path-list"></div>
+      <p><button type="button" class="btn btn-ghost" id="add-path">Add a remote project path</button></p>
+    </section>
+
+    <section>
+      <h2>3. Write the client file</h2>
+      <p><button type="button" class="btn btn-accent" id="write-share">Write client file</button></p>
+      <p class="note" id="share-status"></p>
+      <div id="share-result" hidden>
+        <div class="code"><button class="copy" data-copy type="button">Copy</button><pre id="client-json"></pre></div>
+        <p>Send this file to the client, plus the client guide:</p>
+        <p><code id="client-guide"></code></p>
+        <div class="code"><button class="copy" data-copy type="button">Copy</button><pre id="client-command"></pre></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Leave the host share command running while this page is open.</div>
+  </footer>
+  <script src="handoff.js"></script>
+  <script src="share.js"></script>
+</body>
+</html>

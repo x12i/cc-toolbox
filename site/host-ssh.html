@@ -58,21 +58,44 @@
     </section>
 
     <section>
-      <h2>3. Hand off the connection card</h2>
-      <p>The CLI prints the detected SSH user, host name, and addresses. Give clients:</p>
+      <h2>3. Share the remote project paths</h2>
+      <p>The projects directory is the folder this host holds. A remote project path is a folder a client can open. If they are the same folder, use that folder. If the client should open one project inside it, use that project folder.</p>
+      <p>One path:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host share --path &lt;remote-path&gt;</pre></div>
+      <p>Several paths, for example six:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host share --path &lt;remote-path-1&gt; --path &lt;remote-path-2&gt; --path &lt;remote-path-3&gt; --path &lt;remote-path-4&gt; --path &lt;remote-path-5&gt; --path &lt;remote-path-6&gt;</pre></div>
+      <p>Or open the share UI:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host share --ui</pre></div>
+      <p>If you omit <code>--path</code>, share uses <code>--projects-dir</code> when that folder was given. Use <code>--connect-host &lt;host&gt;</code> when clients should use a specific address.</p>
+    </section>
+
+    <section>
+      <h2>4. Hand off the client file</h2>
+      <p>Share writes <code>hostpair-client.json</code>. Give clients:</p>
       <ul class="plain">
+        <li>The client file</li>
         <li>SSH user</li>
         <li>Host name or reachable address</li>
-        <li>Remote project path</li>
+        <li>Remote project path, or the list of remote project paths</li>
         <li>Client guide: <code>https://download.x12i.com/hostpair/client-ssh.html</code></li>
       </ul>
       <p class="note">If this host should also run ChatGPT or Claude, use that host guide instead. For another CLI, see <a href="another-agent.html">Use another agent</a>.</p>
+    </section>
+    <section>
+      <p>
+        <button type="button" class="btn btn-ghost" data-handoff
+          data-handoff-id="host-ssh"
+          data-handoff-label="SSH host guide"
+          data-handoff-role="host"
+          data-handoff-usecase="ssh">Ask an agent about this page</button>
+      </p>
     </section>
   </main>
 
   <footer>
     <div class="wrap"><a href="host.html">Host guide</a> · <a href="index.html">Choose a role</a></div>
   </footer>
+  <script src="handoff.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

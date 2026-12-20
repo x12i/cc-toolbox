@@ -33,6 +33,26 @@ describe('parseArgs', () => {
     assert.equal(args.agent, 'claude');
   });
 
+  it('collects repeated --path values for share', () => {
+    const args = parseArgs([
+      'host',
+      'share',
+      '--path',
+      '/srv/app',
+      '--path=/srv/api',
+      '--connect-host',
+      'build-box',
+      '--out',
+      'hostpair-client.json',
+      '--ui'
+    ]);
+    assert.deepEqual(args.remotePaths, ['/srv/app', '/srv/api']);
+    assert.equal(args.remotePath, '/srv/api');
+    assert.equal(args.connectHost, 'build-box');
+    assert.equal(args.out, 'hostpair-client.json');
+    assert.equal(args.ui, true);
+  });
+
   it('rejects a missing flag value', () => {
     assert.throws(() => parseArgs(['host', 'install', '--agent']), /Missing value for --agent/);
   });
