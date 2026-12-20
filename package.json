@@ -1,0 +1,55 @@
+{
+  "name": "@x12i/cc-toolbox",
+  "version": "1.1.0",
+  "description": "Install and validate an SSH host or client for remote coding agents.",
+  "bin": {
+    "cctoolbox": "bin/toolbox.js"
+  },
+  "main": "lib/index.js",
+  "files": [
+    "bin",
+    "lib",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/x12i/cc-toolbox.git"
+  },
+  "homepage": "https://download.x12i.com/cc-toolbox/index.html",
+  "bugs": {
+    "url": "https://github.com/x12i/cc-toolbox/issues"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "codex",
+    "chatgpt",
+    "cursor",
+    "ssh",
+    "remote-dev",
+    "cli",
+    "setup"
+  ],
+  "author": "x12i",
+  "os": [
+    "linux",
+    "win32",
+    "darwin"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "pack:check": "node scripts/check-pack.mjs",
+    "publish:download": "node scripts/publish-download.mjs",
+    "publish:npm": "npm publish --access public"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1184.0"
+  }
+}

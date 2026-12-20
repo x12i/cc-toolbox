@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cc-toolbox</title>
+  <meta name="description" content="Install an SSH host or client, then connect them. The host runs ChatGPT Codex or Claude Code. Clients work on projects that stay on the host.">
+  <link rel="canonical" href="https://download.x12i.com/cc-toolbox/index.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="index.html">cc-toolbox</a>
+      <nav class="nav">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="host.html">Host</a>
+        <a href="client.html">Client</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">SSH host and client setup</div>
+      <h1>One toolbox. Two roles. Any pair of machines.</h1>
+      <p class="lede">cc-toolbox installs the host or the client, then helps you connect. The coding agent runs on the host. People SSH in and work on projects that stay there. Usernames, addresses, and project paths stay in your own local config.</p>
+      <div class="cta">
+        <a class="btn btn-accent" href="host.html">Set up a host</a>
+        <a class="btn btn-ghost" href="client.html">Set up a client</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Install the CLI</h2>
+      <p class="note">Requires Node.js and npm. The same <code>cctoolbox</code> command works on Windows, macOS, and Linux.</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>irm https://download.x12i.com/cc-toolbox/install.ps1 | iex</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>curl -fsSL https://download.x12i.com/cc-toolbox/install | bash</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>npm install -g @x12i/cc-toolbox</pre></div>
+    </section>
+
+    <section>
+      <h2>Choose a role</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Host</h3>
+          <p>Turn a machine into the SSH host. Pick <code>--agent chatgpt</code> for Codex CLI, or <code>--agent claude</code> for Claude Code. Sign in once on the host.</p>
+          <p><a href="host.html">Host instructions</a></p>
+        </article>
+        <article class="card">
+          <h3>Client</h3>
+          <p>Install SSH and optional Cursor on a workstation, then connect with <code>user@host</code> or a local config file.</p>
+          <p><a href="client.html">Client instructions</a></p>
+        </article>
+        <article class="card">
+          <h3>Local config</h3>
+          <p>Keep machine-specific values out of the package. Pass flags, or load a JSON file with <code>--config</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Shortest path</h2>
+      <ol class="steps">
+        <li>On the host: <code>cctoolbox host install --agent chatgpt --projects-dir &lt;projects-dir&gt;</code></li>
+        <li>On the host: sign in with <code>codex login</code> or <code>claude</code>.</li>
+        <li>On the client: <code>cctoolbox client install</code></li>
+        <li>On the client: <code>cctoolbox connect user@host --path &lt;remote-path&gt;</code></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Guides stay generic. Put real host names, users, and paths in a local case file.
+      <div><a href="https://www.npmjs.com/package/@x12i/cc-toolbox">npm</a> · <a href="https://github.com/x12i/cc-toolbox">GitHub</a></div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cc-toolbox client setup</title>
+  <meta name="description" content="Set up a client workstation and SSH into a cc-toolbox host. Work on projects that stay on the host.">
+  <link rel="canonical" href="https://download.x12i.com/cc-toolbox/client.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="index.html">cc-toolbox</a>
+      <nav class="nav">
+        <a href="index.html">Overview</a>
+        <a href="host.html">Host</a>
+        <a href="client.html" aria-current="page">Client</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Client side</div>
+      <h1>Connect a workstation to the host.</h1>
+      <p class="lede">Install the client role on the machine you sit at. Then SSH to the host and use the agent that is already signed in there.</p>
+    </section>
+
+    <section>
+      <h2>1. Install cc-toolbox</h2>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>irm https://download.x12i.com/cc-toolbox/install.ps1 | iex</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>curl -fsSL https://download.x12i.com/cc-toolbox/install | bash</pre></div>
+    </section>
+
+    <section>
+      <h2>2. Install the client role</h2>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox client install</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox client validate</pre></div>
+      <p class="note">This installs the SSH client if needed, and Cursor when the platform package manager can do it.</p>
+    </section>
+
+    <section>
+      <h2>3. Connect</h2>
+      <p>Use the user and host name from the host connection card, or from your local case file.</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox connect user@host --agent chatgpt --path &lt;remote-path&gt;</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>ssh user@host</pre></div>
+      <p>Open the remote folder in Cursor:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox connect user@host --open-cursor --path &lt;remote-path&gt;</pre></div>
+      <p>A client config can supply the target:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox connect --config &lt;client-case.json&gt;</pre></div>
+    </section>
+
+    <section>
+      <h2>4. Work on the host</h2>
+      <ol class="steps">
+        <li>SSH succeeds and you land on the host.</li>
+        <li>Change into the remote project path you were given.</li>
+        <li>Run <code>codex</code> on a ChatGPT host, or <code>claude</code> on a Claude host.</li>
+      </ol>
+      <p class="note">You do not sign in to the agent on the client. The host already holds that session.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><a href="index.html">Overview</a> · <a href="host.html">Host instructions</a></div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cc-toolbox host setup</title>
+  <meta name="description" content="Set up an SSH host with ChatGPT Codex or Claude Code. Clients connect later and work on projects that stay on the host.">
+  <link rel="canonical" href="https://download.x12i.com/cc-toolbox/host.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="index.html">cc-toolbox</a>
+      <nav class="nav">
+        <a href="index.html">Overview</a>
+        <a href="host.html" aria-current="page">Host</a>
+        <a href="client.html">Client</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Host side</div>
+      <h1>Make this machine the SSH host.</h1>
+      <p class="lede">Run these commands on the host itself. Choose the agent that should live there. Clients do not need that agent installed locally.</p>
+    </section>
+
+    <section>
+      <h2>1. Install cc-toolbox</h2>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>irm https://download.x12i.com/cc-toolbox/install.ps1 | iex</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>curl -fsSL https://download.x12i.com/cc-toolbox/install | bash</pre></div>
+    </section>
+
+    <section>
+      <h2>2. Install the host role</h2>
+      <p>Windows needs an Administrator PowerShell. Ubuntu asks for sudo.</p>
+      <p>ChatGPT host, using Codex CLI:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox host install --agent chatgpt --projects-dir &lt;projects-dir&gt;</pre></div>
+      <p>Claude host:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox host install --agent claude --projects-dir &lt;projects-dir&gt;</pre></div>
+      <p>Or load a local case file. Flags override the file.</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox host install --config &lt;case-file.json&gt; --yes</pre></div>
+      <p class="note">If you omit <code>--projects-dir</code>, the installer does not create a projects folder.</p>
+    </section>
+
+    <section>
+      <h2>3. Validate and sign in</h2>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>cctoolbox host validate --agent chatgpt --projects-dir &lt;projects-dir&gt;</pre></div>
+      <p>Sign in once on the host console:</p>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>codex login</pre></div>
+      <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>claude</pre></div>
+      <p class="note">After that, every client that SSHs in reuses the host session. The connection card printed by the CLI shows the detected user, host name, and addresses for this machine.</p>
+    </section>
+
+    <section>
+      <h2>What the host install does</h2>
+      <ul class="plain">
+        <li>Installs and starts the SSH server, and opens the SSH firewall rule.</li>
+        <li>Installs Node.js and Git if they are missing.</li>
+        <li>Installs Codex CLI or Claude Code, depending on <code>--agent</code>.</li>
+        <li>Installs Cursor when the platform package manager can do it.</li>
+        <li>Creates <code>&lt;projects-dir&gt;</code> only when you provide it.</li>
+      </ul>
+      <p>Preview first with <code>--dry-run</code>. Then send clients to the <a href="client.html">client guide</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><a href="index.html">Overview</a> · <a href="client.html">Client instructions</a></div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
