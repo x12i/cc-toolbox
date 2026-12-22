@@ -6,7 +6,8 @@ const { inferHostOs, remoteShellCommand, cdHint } = require('../lib/connect');
 const { resolveConnectHost, isLocalTargetHost } = require('../lib/connect-host');
 const { parseSshdConfig, passwordAuthOff, acceptedSshAddresses, evaluateSshScope, sshFirewallInstallCommand, devPortsInstallCommand } = require('../lib/ssh-scope');
 const { parseClaudeSignedIn } = require('../lib/validate');
-const { installPolicyCommand } = require('../lib/policy');
+const { spawnSync } = require('node:child_process');
+const { defaultPowershellScriptsProbeCommand, effectiveUserPolicy, installPolicyCommand } = require('../lib/policy');
 const { buildClientConfig } = require('../lib/share');
 const { mergeSettings } = require('../lib/config');
 
@@ -16,6 +17,19 @@ describe('FR-HP-001 PowerShell policy', () => {
     assert.match(cmd, /MachinePolicy/);
     assert.match(cmd, /Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned/);
     assert.match(cmd, /locked by Group Policy/);
+    assert.match(cmd, /PSExecutionPolicyPreference/);
+    assert.match(cmd, /-ExecutionPolicy/);
+  });
+
+  it('probes default PowerShell without inheriting a Bypass parent', { skip: process.platform !== 'win32' }, () => {
+    const policy = effectiveUserPolicy() || 'Restricted';
+    const res = spawnSync(
+      'powershell.exe',
+      ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', defaultPowershellScriptsProbeCommand()],
+      { encoding: 'utf8', windowsHide: true }
+    );
+    const blocked = policy === 'Restricted' || policy === 'AllSigned';
+    assert.equal(res.status === 0, !blocked);
   });
 });
 

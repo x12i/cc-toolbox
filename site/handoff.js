@@ -88,7 +88,7 @@
       var hostpairManifest2 = {
         appId: "hostpair",
         appName: "HostPair",
-        version: "2.3.0",
+        version: "2.3.1",
         defaultTransport: "cli",
         cliTools: [
           {
