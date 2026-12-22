@@ -61,7 +61,7 @@
 
     <section>
       <h2>2. Install the Claude host</h2>
-      <p>Windows needs an Administrator PowerShell. Ubuntu asks for sudo.</p>
+      <p>Windows needs an Administrator PowerShell. Ubuntu asks for sudo. Validate checks that Claude Code is signed in on this host.</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host install --agent claude --projects-dir &lt;projects-dir&gt;</pre></div>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host validate --agent claude --projects-dir &lt;projects-dir&gt;</pre></div>
       <p>Or load a local host case file:</p>
@@ -82,6 +82,7 @@
       <p>Several paths, for example six:</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host share --agent claude --path &lt;remote-path-1&gt; --path &lt;remote-path-2&gt; --path &lt;remote-path-3&gt; --path &lt;remote-path-4&gt; --path &lt;remote-path-5&gt; --path &lt;remote-path-6&gt;</pre></div>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host share --agent claude --ui</pre></div>
+      <p>Share publishes the SSH listener address when that address is unique. Use <code>--connect-host &lt;host&gt;</code> when clients should use a specific address.</p>
     </section>
 
     <section>

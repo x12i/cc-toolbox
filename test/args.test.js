@@ -61,6 +61,28 @@ describe('parseArgs', () => {
     assert.equal(parseArgs(['connect', 'user@host', '--open-cursor']).openCursor, true);
     assert.equal(parseArgs(['connect', 'user@host', '--open-code']).openCode, true);
   });
+
+  it('reads host OS and SSH scope flags', () => {
+    const args = parseArgs([
+      'host',
+      'install',
+      '--ssh-interface',
+      'tunnel',
+      '--ssh-local-address',
+      '10.0.0.11',
+      '--ssh-remote-address',
+      '10.0.0.13',
+      '--ssh-remote-address',
+      '10.0.0.30',
+      '--allow-any-dev-ports'
+    ]);
+    assert.equal(args.sshInterface, 'tunnel');
+    assert.equal(args.sshLocalAddress, '10.0.0.11');
+    assert.deepEqual(args.sshRemoteAddresses, ['10.0.0.13', '10.0.0.30']);
+    assert.equal(args.allowAnyDevPorts, true);
+    assert.equal(parseArgs(['connect', 'user@host', '--host-os', 'windows']).hostOs, 'windows');
+    assert.equal(parseArgs(['host', 'install', '--allow-any-ssh']).allowAnySsh, true);
+  });
 });
 
 describe('normalizeAgent', () => {

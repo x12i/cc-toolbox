@@ -88,6 +88,9 @@ hostpair host install --config <case-file.json>
 
 - Auto-detects the OS.
 - Installs: SSH server, Node.js, Git, optional Cursor, firewall rules (Windows). A named or custom agent is installed when one is selected.
+- On Windows, host install keeps an existing scoped SSH firewall rule scoped. It does not open SSH or development ports to Any unless you pass `--allow-any-ssh` or `--allow-any-dev-ports`.
+- On Windows, host install sets CurrentUser execution policy to RemoteSigned when default PowerShell blocks npm `.ps1` shims, unless Group Policy locks the policy.
+- Host validate checks SSH allow scope, password authentication, Windows PowerShell command startup, and coding-agent sign-in when `--agent chatgpt` or `--agent claude` is set.
 - Creates `<projects-dir>` only when you pass `--projects-dir` or `projectsDir` in the config file.
 - On Windows, run from an **Administrator PowerShell**.
 - On Ubuntu, you'll be prompted for your `sudo` password.
@@ -100,7 +103,7 @@ hostpair host share --path <remote-path-1> --path <remote-path-2> --path <remote
 hostpair host share --ui
 ```
 
-Then give clients `hostpair-client.json`, plus the SSH user, host, remote project paths, and agent when one is in use.
+Then give clients `hostpair-client.json`. The file includes `sshUser`, `connectHost`, `remotePath`, `agent`, and `hostOs`. Share uses the SSH listener address when that address is unique. Pass `--connect-host` when several addresses exist.
 
 `hostpair server ...` remains an alias for `hostpair host ...`.
 
@@ -124,7 +127,7 @@ hostpair connect --config hostpair-client.json
 hostpair connect user@host --path <remote-path>
 ```
 
-If the client file lists several remote project paths, pick one with `--path`. After a manual connect: `cd <remote-path>`.
+If the client file lists several remote project paths, pick one with `--path`. Connect with `--path` changes into that folder on Windows and Ubuntu. If the host OS cannot be inferred, HostPair prints the exact `cd` command.
 
 ChatGPT host: [client-chatgpt.html](https://download.x12i.com/hostpair/client-chatgpt.html)
 
@@ -133,7 +136,7 @@ hostpair connect --config hostpair-client.json
 hostpair connect user@host --agent chatgpt --path <remote-path>
 ```
 
-After a manual connect: `cd <remote-path>` then `codex`. To open the remote folder in VS Code: `hostpair connect --config hostpair-client.json --open-code`, then run `codex` in that remote window.
+After connect, stay in the remote project path and run `codex`. To open the remote folder in VS Code: `hostpair connect --config hostpair-client.json --open-code`, then run `codex` in that remote window.
 
 Claude host: [client-claude.html](https://download.x12i.com/hostpair/client-claude.html)
 
@@ -142,7 +145,7 @@ hostpair connect --config hostpair-client.json
 hostpair connect user@host --agent claude --path <remote-path>
 ```
 
-After a manual connect: `cd <remote-path>` then `claude`. To open the remote folder in VS Code: `hostpair connect --config hostpair-client.json --open-code`, then run `claude` in that remote window.
+After connect, stay in the remote project path and run `claude`. To open the remote folder in VS Code: `hostpair connect --config hostpair-client.json --open-code`, then run `claude` in that remote window.
 
 The connect command prints the purpose before it opens SSH.
 
@@ -244,7 +247,7 @@ Keep real case files outside this package.
 | `hostpair --help` | Show usage |
 | `hostpair --version` | Show version |
 
-**Flags:** `--agent ssh\|chatgpt\|claude`, `--config <file>`, `--projects-dir <path>`, `--os ubuntu\|windows\|mac`, `--dry-run`, `--yes`, `--path <remote-path>`, `--connect-host <host>`, `--out <file>`, `--ui`, `--open-cursor`, `--open-code`
+**Flags:** `--agent ssh\|chatgpt\|claude`, `--config <file>`, `--projects-dir <path>`, `--os ubuntu\|windows\|mac`, `--dry-run`, `--yes`, `--path <remote-path>`, `--connect-host <host>`, `--host-os ubuntu\|windows`, `--out <file>`, `--ui`, `--open-cursor`, `--open-code`, `--ssh-interface <name>`, `--ssh-local-address <address>`, `--ssh-remote-address <address>`, `--allow-any-ssh`, `--allow-any-dev-ports`
 
 Repeat `--path` on `host share` to offer several remote project paths.
 
@@ -264,7 +267,7 @@ HostPair maintainers can ship another built-in agent by adding a registry entry 
 
 **Host (Ubuntu):** openssh-server, git, curl, build-essential, Node.js LTS, optional Cursor. The chosen agent is installed when `--agent chatgpt`, `--agent claude`, or a custom case-file agent with `npmPackage` is used.
 
-**Host (Windows):** OpenSSH Server, firewall rules (22, 3000-3999), Node.js, Git, optional Cursor. The chosen agent is installed under the same conditions.
+**Host (Windows):** OpenSSH Server, scoped firewall rules (22, 3000-3999), Node.js, Git, optional Cursor. Existing SSH scope is preserved. The chosen agent is installed under the same conditions.
 
 **Client (Ubuntu):** openssh-client, optional Cursor.
 

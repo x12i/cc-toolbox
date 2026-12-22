@@ -61,7 +61,7 @@
 
     <section>
       <h2>2. Install the SSH host</h2>
-      <p>Windows needs an Administrator PowerShell. Ubuntu asks for sudo.</p>
+      <p>Windows needs an Administrator PowerShell. Ubuntu asks for sudo. On Windows, install keeps an existing scoped SSH firewall rule scoped and does not open SSH to Any unless you pass <code>--allow-any-ssh</code>.</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host install --projects-dir &lt;projects-dir&gt;</pre></div>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host validate --projects-dir &lt;projects-dir&gt;</pre></div>
       <p>Or load a local host case file:</p>
@@ -77,7 +77,7 @@
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host share --path &lt;remote-path-1&gt; --path &lt;remote-path-2&gt; --path &lt;remote-path-3&gt; --path &lt;remote-path-4&gt; --path &lt;remote-path-5&gt; --path &lt;remote-path-6&gt;</pre></div>
       <p>Or open the share UI:</p>
       <div class="code"><button class="copy" data-copy type="button">Copy</button><pre>hostpair host share --ui</pre></div>
-      <p>If you omit <code>--path</code>, share uses <code>--projects-dir</code> when that folder was given. Use <code>--connect-host &lt;host&gt;</code> when clients should use a specific address.</p>
+      <p>If you omit <code>--path</code>, share uses <code>--projects-dir</code> when that folder was given. Share publishes the SSH listener address when that address is unique. Use <code>--connect-host &lt;host&gt;</code> when clients should use a specific address.</p>
     </section>
 
     <section>

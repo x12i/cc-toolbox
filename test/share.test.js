@@ -26,6 +26,9 @@ describe('host share', () => {
     assert.equal(config.role, 'client');
     assert.equal(config.connectHost, 'build-box');
     assert.equal(config.remotePath, '/srv/app');
+    assert.equal(config.agent, 'ssh');
+    assert.ok(config.sshUser);
+    assert.ok(config.hostOs === 'windows' || config.hostOs === 'ubuntu');
     assert.equal(config.remotePaths, undefined);
     assert.match(res.stdout, /Remote project path: \/srv\/app/);
     fs.rmSync(dir, { recursive: true, force: true });
@@ -97,6 +100,7 @@ describe('connect path choice', () => {
   it('builds a remote shell command for ubuntu and windows', () => {
     assert.match(remoteShellCommand('/srv/app', 'ubuntu'), /cd -- '\/srv\/app'/);
     assert.match(remoteShellCommand('D:\\work\\app', 'windows'), /Set-Location -LiteralPath 'D:\\work\\app'/);
+    assert.match(remoteShellCommand('D:\\work\\app', 'windows'), /ExecutionPolicy Bypass/);
     assert.equal(remoteShellCommand('/srv/app', null), null);
   });
 

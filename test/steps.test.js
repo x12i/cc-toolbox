@@ -10,6 +10,9 @@ describe('getSteps', () => {
     const steps = getSteps('host', 'windows', {});
     const text = steps.map((step) => `${step.name}\n${step.cmd}`).join('\n');
     assert.match(text, /OpenSSH Server/);
+    assert.match(text, /RemoteSigned/);
+    assert.match(text, /Kept existing SSH firewall rule/);
+    assert.match(text, /Pass --ssh-interface, --ssh-local-address, and --ssh-remote-address, or pass --allow-any-ssh/);
     assert.doesNotMatch(text, /@openai\/codex/);
     assert.doesNotMatch(text, /@anthropic-ai\/claude-code/);
     assert.doesNotMatch(text, /Create projects directory/);
@@ -70,6 +73,7 @@ describe('getChecks', () => {
       projectsDir: 'D:\\work'
     });
     assert.equal(withAgent.some((check) => check.name.includes('ChatGPT')), true);
+    assert.equal(withAgent.some((check) => check.name === 'ChatGPT (Codex CLI) signed in'), true);
     assert.equal(withAgent.some((check) => check.name === 'Projects directory exists'), true);
     assert.match(withAgent.find((check) => check.name === 'Projects directory exists').cmd, /D:\\work/);
   });

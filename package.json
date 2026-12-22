@@ -1,6 +1,6 @@
 {
   "name": "@x12i/hostpair",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Pair an SSH host with clients so they can work on projects that stay on the host.",
   "bin": {
     "hostpair": "bin/hostpair.js",
